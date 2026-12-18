@@ -1,0 +1,60 @@
+# ODAK KOÇU İPUÇLARI: Bu dosyayı Not Defteri ile düzenle, kaydet (Ctrl+S), kapat.
+#
+# Her ipucunda:
+#   KAYNAK   : kitaptaki asıl cümle (DEĞİŞTİRME, eşleştirme için kullanılıyor)
+#   YZ TASLAK: yerel yapay zekanın (qwen2.5) yazdığı taslak, sadece fikir için
+#   IPUCU    : raporda çıkacak cümle. Sen yaz ya da düzelt. "sen" diye hitap et, kaynağın anlamını koru.
+#              BOŞ bırakırsan raporda kitaptaki cümle çıkar.
+#
+# Yeni kaynak eklenince ya da 7_KOC_KURULUM.bat / python -m koc.hazirla çalışınca yeni ipuçları bu dosyanın
+# sonuna eklenir; senin yazdıkların korunur.
+
+[1]
+KAYNAK   : Bildirimler kapatılmalı ya da telefonun odak / rahatsız etme modu açılmalıdır. Mesajlara molalarda bakılmalıdır.
+YZ TASLAK: Telefonun bildirimlerini kapatır, yoksa odak modunu aç. Molalarda mesajları kontrol et.
+IPUCU    : Telefonun bildirimlerini kapat ya da odak modunu aç. Mesajlarına molalarda bak.
+
+[2]
+KAYNAK   : Çalışma süresince telefonu başka bir odaya koymak en etkili yöntemdir. Bu mümkün değilse telefon görüş alanının dışına, örneğin çantaya konmalıdır.
+YZ TASLAK: Telefonu çalışma alanının dışında koy, mümkün değilse çantana ayıra.
+IPUCU    : Çalışırken telefonu başka bir odaya koy, olmuyorsa görmeyeceğin bir yere, örneğin çantana kaldır.
+
+[3]
+KAYNAK   : Gözlerin uzun süre kapanması ya da başın düşmesi yorgunluk belirtisidir. Bu durumda çalışmaya zorla devam etmek verimsizdir; kalkıp hareket etmek, su içmek, ortamı havalandırmak ya da kısa bir dinlenme yapmak daha etkilidir. Düzenli ve yeterli gece uykusu odaklanmanın temelidir.
+YZ TASLAK: (yapay zeka uygun bir cümle yazamadı)
+IPUCU    : Kalkıp hareket et! Su iç, ortamı havalandır. Hâlâ işe yaramıyorsa kısa bir mola ver. Hadi, daha çalışmaya devam etmeliyiz :)
+
+[4]
+KAYNAK   : Kısa ve sınırlı süre başlamayı kolaylaştırır; "sadece 25 dakika" düşüncesi ertelemeyi azaltır.
+YZ TASLAK: Çalışırken 25 dakika aralığına bak, bu ertelemeyi daha kolay yapacak.
+IPUCU    : Başlamakta zorlanıyorsan "sadece 25 dakika" de; kısa bir süre ertelemeyi azaltır.
+
+[5]
+KAYNAK   : Uzun süre aynı işe bakmak dikkati körelttiği için planlı kısa molalar odak süresini uzatır. Zamanla düşen bir odak, mola ihtiyacının işaretidir.
+YZ TASLAK: Zamanla düşen odak için planlı molalar yap, yorgunluk belirttiğinde dinlen.
+IPUCU    : Odağın zamanla düşüyorsa planlı kısa molalar ver, yorgunluk belirdiğinde dinlen.
+
+[6]
+KAYNAK   : Pomodoro sırasında aklına gelen başka bir iş ya da bir bildirim olursa ona hemen geçilmez. Kısa bir not alınır ve pomodoro bitince bakılır.
+YZ TASLAK: Pomodoro sırasında aklına gelen başka bir iş varsa, kısa bir not al ve pomodoro bitince bak.
+IPUCU    : Pomodoro sırasında aklına gelen başka bir iş varsa, kısa bir not al ve pomodoro bitince bak.
+
+[7]
+KAYNAK   : Pomodoro gerçekten bölünürse (ör. telefona geçildiyse) o pomodoro sayılmaz ve yeniden başlanır. Bu kural, dikkatin bölünmesini görünür hale getirir.
+YZ TASLAK: (yapay zeka uygun bir cümle yazamadı)
+IPUCU    : Pomodoron telefon yüzünden bölündüyse onu sayma, baştan başla; böylece dikkatinin ne sıklıkla bölündüğünü görürsün.
+
+[8]
+KAYNAK   : Derin çalışma için takvimde belirli bloklar ayrılmalıdır (ör. her gün aynı saatte 60-90 dakika). Bu blok boyunca mesaj ve sosyal medya tamamen kapalı tutulmalıdır.
+YZ TASLAK: Her gün aynı saatte 60-90 dakika ayır ve bu süre için mesajları ve sosyal medyayı kapat. Bu, derin çalışma alışkanlığını geliştirmeye yardımcı olacak.
+IPUCU    : Her gün aynı saatte 60-90 dakika ayır ve bu süre için mesajları ve sosyal medyayı kapat. Bu, derin çalışma alışkanlığını geliştirmeye yardımcı olacak.
+
+[9]
+KAYNAK   : Sık sık kısa kontroller yapmak yerine mesajlara belirli saatlerde toplu bakmak dikkat kalıntısını azaltır.
+YZ TASLAK: (yapay zeka uygun bir cümle yazamadı)
+IPUCU    : Telefonuna gelen bildirimlerin dikkatini sık sık bölmesine izin verme! En son hepsine birden bakabilirsin.
+
+[10]
+KAYNAK   : Sıkıldığı her an telefona uzanmamak, odak süresini zamanla uzatır.
+YZ TASLAK: (yapay zeka uygun bir cümle yazamadı)
+IPUCU    : Her sıkıldığında telefonuna kaçma, bu senin odak süreni kısaltır.

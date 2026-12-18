@@ -1,0 +1,90 @@
+name: Odak Buddy Uygulama Derle (Windows + Mac)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Bagimliliklari kur
+        run: pip install -r requirements_app.txt
+      - name: OdakBuddy.exe derle
+        run: |
+          python -m PyInstaller --noconfirm --onedir --name "OdakBuddy" --icon "odak_buddy.ico" `
+            --add-data "models;models" --add-data "Modeller;Modeller" `
+            --add-data "koc/panel;koc/panel" --add-data "koc/kaynaklar;koc/kaynaklar" `
+            --add-data "koc/rag_index.json;koc" --add-data "koc/ipucu_onbellek.json;koc" `
+            --add-data "IPUCLARI_DUZENLE.txt;." `
+            --collect-data mediapipe --collect-binaries mediapipe `
+            --hidden-import sklearn.ensemble._forest --hidden-import sklearn.tree._tree `
+            --hidden-import sklearn.utils._typedefs --hidden-import PIL._tkinter_finder `
+            --exclude-module torch --exclude-module torchvision --exclude-module torchaudio `
+            --exclude-module ultralytics --exclude-module onnxruntime `
+            odak_buddy_app.py
+      - name: Windows zip olustur
+        run: Compress-Archive -Path dist/OdakBuddy -DestinationPath OdakBuddy-Windows.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OdakBuddy-Windows
+          path: OdakBuddy-Windows.zip
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Bagimliliklari kur
+        run: pip install -r requirements_app.txt
+      - name: OdakBuddy.app derle
+        run: |
+          python -m PyInstaller --noconfirm --onedir --windowed --name "OdakBuddy" \
+            --add-data "models:models" --add-data "Modeller:Modeller" \
+            --add-data "koc/panel:koc/panel" --add-data "koc/kaynaklar:koc/kaynaklar" \
+            --add-data "koc/rag_index.json:koc" --add-data "koc/ipucu_onbellek.json:koc" \
+            --add-data "IPUCLARI_DUZENLE.txt:." \
+            --collect-data mediapipe --collect-binaries mediapipe \
+            --hidden-import sklearn.ensemble._forest --hidden-import sklearn.tree._tree \
+            --hidden-import sklearn.utils._typedefs --hidden-import PIL._tkinter_finder \
+            --exclude-module torch --exclude-module torchvision --exclude-module torchaudio \
+            --exclude-module ultralytics --exclude-module onnxruntime \
+            odak_buddy_app.py
+          # macOS kamera izni aciklamasini Info.plist'e ekle
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Odak Buddy odak takibi icin kamerayi sadece yerel olarak kullanir.'" dist/OdakBuddy.app/Contents/Info.plist || true
+      - name: Mac zip olustur
+        run: cd dist && zip -r -y ../OdakBuddy-Mac.zip OdakBuddy.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OdakBuddy-Mac
+          path: OdakBuddy-Mac.zip
+
+  release:
+    needs: [build-windows, build-mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: GitHub Release yayinla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: "Odak Buddy v1.0 (Windows & macOS)"
+          body: |
+            ### İndir ve Kullan (Kurulumsuz, Ücretsiz)
+            - **Windows:** `OdakBuddy-Windows.zip` indir → Klasöre çıkar → `OdakBuddy.exe` çift tıkla.
+            - **macOS (MacBook):** `OdakBuddy-Mac.zip` indir → Klasöre çıkar → `OdakBuddy.app` sağ tık → **Aç**.
+          files: |
+            artifacts/OdakBuddy-Windows/OdakBuddy-Windows.zip
+            artifacts/OdakBuddy-Mac/OdakBuddy-Mac.zip

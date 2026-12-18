@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+*.zip
+.venv/
+koc/oturumlar/
+koc/planlar/
+koc/canli_*.json
+koc/canli_dur.flag
+koc/panel_port.txt
