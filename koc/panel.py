@@ -10,6 +10,7 @@ from datetime import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -132,7 +133,10 @@ def canli_baslat(secenek=None):
         ]
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
-        _canli_proc = subprocess.Popen(cmd, cwd=str(ayarlar.VERI_DIR), env=env)
+        kw = {"cwd": str(ayarlar.VERI_DIR), "env": env}
+        if sys.platform == "win32" and getattr(sys, "frozen", False):
+            kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        _canli_proc = subprocess.Popen(cmd, **kw)
         return baslangic
 
 
@@ -338,6 +342,60 @@ class Isleyici(BaseHTTPRequestHandler):
             return self._hata(500, f"Beklenmeyen hata: {e}")
 
 
+def _tarayici_bul():
+    """Adres cubuksuz uygulama penceresi (--app) icin Edge veya Chrome bulur."""
+    adaylar = []
+    if sys.platform == "win32":
+        pf86 = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
+        pf = os.environ.get("ProgramFiles", r"C:\Program Files")
+        la = os.environ.get("LOCALAPPDATA", "")
+        adaylar = [
+            Path(pf86) / "Microsoft" / "Edge" / "Application" / "msedge.exe",
+            Path(pf) / "Microsoft" / "Edge" / "Application" / "msedge.exe",
+            Path(pf) / "Google" / "Chrome" / "Application" / "chrome.exe",
+            Path(pf86) / "Google" / "Chrome" / "Application" / "chrome.exe",
+            Path(la) / "Google" / "Chrome" / "Application" / "chrome.exe",
+        ]
+        for ad in ("msedge", "chrome"):
+            p = shutil.which(ad)
+            if p:
+                adaylar.append(Path(p))
+    elif sys.platform == "darwin":
+        adaylar = [
+            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+            Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
+        ]
+    for yol in adaylar:
+        if yol.exists():
+            return str(yol)
+    return None
+
+
+def _uygulama_penceresi_ac(adres):
+    """Odak Buddy'yi adres cubuksuz, sekmesiz tam masaustu uygulama penceresinde acar."""
+    exe = _tarayici_bul()
+    if not exe:
+        webbrowser.open(adres)
+        return None
+    profil = ayarlar.VERI_DIR / "app_pencere"
+    profil.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        exe,
+        f"--app={adres}",
+        f"--user-data-dir={profil}",
+        "--window-size=1160,740",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+    ]
+    try:
+        return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        webbrowser.open(adres)
+        return None
+
+
 def ac(oturum_id=None, tarayici=True):
     for port in PORTLAR:
         try:
@@ -346,7 +404,7 @@ def ac(oturum_id=None, tarayici=True):
         except OSError:
             continue
     else:
-        sys.exit("Panel açılamadı: 8765-8775 portları dolu. Açık bir panel penceresi varsa onu kullan.")
+        sys.exit("Panel açılamadı: 8765-8775 portları dolu. Açık bir Odak Buddy penceresi var mı?")
     try:
         (ayarlar.VERI_DIR / "panel_port.txt").write_text(str(port), encoding="utf-8")
     except OSError:
@@ -354,20 +412,34 @@ def ac(oturum_id=None, tarayici=True):
     adres = f"http://127.0.0.1:{port}/"
     if oturum_id:
         adres += f"#oturum={oturum_id}&rapor=1"
-    print("=" * 60)
-    print("  ODAK BUDDY WEB ARAYÜZÜ açık")
-    print(f"  Tarayıcıda: {adres}")
-    print("  Kapatmak için bu siyah pencereyi kapat (ya da Ctrl+C).")
-    print("=" * 60)
+    if not getattr(sys, "frozen", False):
+        print("=" * 60)
+        print("  ODAK BUDDY açık:", adres)
+        print("=" * 60)
+
     if tarayici:
-        threading.Timer(0.6, webbrowser.open, args=(adres,)).start()
-    try:
-        sunucu.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        canli_bitir()
-        sunucu.server_close()
+        t = threading.Thread(target=sunucu.serve_forever, daemon=True)
+        t.start()
+        proc = _uygulama_penceresi_ac(adres)
+        try:
+            if proc is not None:
+                proc.wait()
+            else:
+                t.join()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            canli_bitir()
+            sunucu.shutdown()
+            sunucu.server_close()
+    else:
+        try:
+            sunucu.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            canli_bitir()
+            sunucu.server_close()
 
 
 if __name__ == "__main__":
