@@ -3,427 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Odak Buddy · Çalışma Arkadaşın</title>
+<title>Odak Buddy</title>
 <style>
 :root{
-  --yesil:#10B981; --yesil-koyu:#059669; --yesil-derin:#065F46; --nane:#D1FAE5; --nane-acik:#ECFDF5;
-  --amber:#F59E0B; --amber-acik:#FEF3C7; --turuncu:#F97316; --mercan:#EF4444; --mercan-acik:#FEE2E2;
-  --gok:#0EA5E9; --gok-acik:#E0F2FE; --mor:#8B5CF6; --mor-acik:#EDE9FE;
-  --bos:#CBD5E1; --zemin:#F5FAF7; --kart:#FFFFFF; --metin:#0F172A; --ikincil:#475569; --cizgi:#E2ECE7;
-  --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
-  --golge:0 2px 6px rgba(15,23,42,.04),0 12px 28px rgba(6,95,70,.06);
-  --golge-hover:0 6px 16px rgba(15,23,42,.06),0 16px 36px rgba(16,185,129,.12);
+  --zemin:#FAF9F6;
+  --kart:#FFFFFF;
+  --kart-yumusak:#F4F3EE;
+  --murekkep:#14171A;
+  --ikincil:#646B73;
+  --silik:#9BA3AC;
+  --cizgi:rgba(20,23,26,.08);
+  --cizgi-guclu:rgba(20,23,26,.14);
+  --yesil:#10B981;
+  --yesil-koyu:#059669;
+  --yesil-acik:#ECFDF5;
+  --yesil-metin:#065F46;
+  --seftali:#F59E0B;
+  --seftali-acik:#FFFBEB;
+  --seftali-metin:#92400E;
+  --mercan:#EF4444;
+  --mercan-acik:#FEF2F2;
+  --gok:#0EA5E9;
+  --mor:#8B5CF6;
+  --bos:#E2E5E9;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --golge:0 1px 2px rgba(20,23,26,.04), 0 8px 24px rgba(20,23,26,.045);
+  --golge-buyuk:0 2px 6px rgba(20,23,26,.04), 0 20px 48px rgba(20,23,26,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden}
 body{
-  font-family:var(--font);font-size:14.5px;line-height:1.5;color:var(--metin);
+  font-family:var(--font);font-size:14px;line-height:1.5;color:var(--murekkep);
   background:
-    radial-gradient(760px 440px at 94% -10%, rgba(16,185,129,.12), transparent 60%),
-    radial-gradient(600px 400px at 16% 108%, rgba(245,158,11,.08), transparent 60%),
+    radial-gradient(680px 420px at 92% -6%, rgba(251,191,36,.10), transparent 62%),
+    radial-gradient(640px 440px at 14% 108%, rgba(16,185,129,.09), transparent 62%),
     var(--zemin);
-  display:grid;grid-template-columns:238px 1fr;height:100vh;
+  display:grid;grid-template-columns:228px 1fr;height:100vh;
+  -webkit-font-smoothing:antialiased;
 }
-button,select,nav,aside{user-select:none}
+button,select,aside,nav{user-select:none}
 button,select{font:inherit;cursor:pointer}
-h1,h2,h3{font-weight:800;margin:0;color:var(--metin);letter-spacing:-.02em}
-::-webkit-scrollbar{width:7px;height:7px}
-::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:999px}
-::-webkit-scrollbar-thumb:hover{background:#94A3B8}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;color:var(--murekkep)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(20,23,26,.14);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(20,23,26,.26)}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- Kenar Cubugu ---------- */
+/* ---------- Kenar Cubugu (Apple / Mac Studio Tarzi) ---------- */
 aside{
-  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.76);backdrop-filter:blur(22px);
   border-right:1px solid var(--cizgi);
-  padding:20px 14px 16px;display:flex;flex-direction:column;gap:18px;
+  padding:22px 14px 16px;display:flex;flex-direction:column;gap:20px;
   height:100vh;overflow-y:auto;
 }
-.marka{display:flex;align-items:center;gap:12px;padding:4px 6px}
+.marka{display:flex;align-items:center;gap:11px;padding:2px 8px}
 .marka-logo{
-  width:46px;height:46px;border-radius:16px;flex:none;
-  background:linear-gradient(135deg,#34D399,#059669);
-  display:grid;place-items:center;box-shadow:0 6px 16px rgba(16,185,129,.3);
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:linear-gradient(145deg,#34D399,#059669);
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(16,185,129,.25);
 }
-.marka b{font-size:20px;display:block;line-height:1.1;color:var(--yesil-derin);letter-spacing:-.02em}
-.marka span{font-size:12px;color:var(--ikincil);font-weight:600}
+.marka b{font-size:16px;font-weight:700;display:block;line-height:1.15;letter-spacing:-.02em}
+.marka span{font-size:11.5px;color:var(--ikincil);font-weight:500}
 
-nav{display:flex;flex-direction:column;gap:6px}
+nav{display:flex;flex-direction:column;gap:4px}
 nav button{
-  display:flex;align-items:center;gap:11px;background:transparent;border:0;color:var(--ikincil);
-  text-align:left;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600;
-  transition:all .18s ease;position:relative;
+  display:flex;align-items:center;gap:10px;background:transparent;border:0;color:var(--ikincil);
+  text-align:left;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:600;
+  transition:background .15s,color .15s;
 }
-nav button:hover{background:var(--nane-acik);color:var(--yesil-derin)}
-nav button.aktif{
-  background:linear-gradient(135deg,var(--yesil),var(--yesil-koyu));
-  color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.28);
-}
-nav svg{width:20px;height:20px;flex:none}
-.nav-yazi{display:flex;flex-direction:column;line-height:1.25}
-.nav-yazi small{font-size:11.5px;font-weight:500;opacity:.75;margin-top:2px}
+nav button:hover{background:rgba(20,23,26,.045);color:var(--murekkep)}
+nav button.aktif{background:var(--murekkep);color:#fff;box-shadow:0 4px 12px rgba(20,23,26,.14)}
+nav svg{width:17px;height:17px;flex:none;opacity:.85}
+nav button.aktif svg{opacity:1}
 .canli-rozet{
-  margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
-  background:#EF4444;color:#fff;animation:nabiz 1.4s infinite;
+  margin-left:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--yesil);color:#fff;letter-spacing:.03em;animation:nabiz 1.6s infinite;
 }
-@keyframes nabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.06)}}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.55}}
 
+.yan-alt{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .durum-kart{
-  background:var(--zemin);border:1px solid var(--cizgi);border-radius:16px;padding:14px 15px;
-  font-size:13px;display:flex;flex-direction:column;gap:10px;
+  background:var(--kart-yumusak);border:1px solid var(--cizgi);border-radius:13px;padding:12px;
+  font-size:12px;display:flex;flex-direction:column;gap:8px;
 }
-.durum-satir{display:flex;align-items:flex-start;gap:9px}
-.nokta{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
-.nokta.iyi{background:var(--yesil);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
-.nokta.kotu{background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.22)}
-.durum-kart small{color:var(--ikincil);display:block;font-size:12px}
+.durum-satir{display:flex;align-items:flex-start;gap:8px}
+.nokta{width:7px;height:7px;border-radius:50%;margin-top:5px;flex:none}
+.nokta.iyi{background:var(--yesil);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.nokta.kotu{background:var(--seftali);box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+.durum-kart b{font-weight:600;color:var(--murekkep)}
+.durum-kart small{color:var(--ikincil);display:block;font-size:11.5px;margin-top:1px}
 .ornek-dugmeleri{display:flex;gap:6px;flex-wrap:wrap}
 .ornek-dugmeleri button{
-  background:#fff;border:1px solid var(--cizgi);color:var(--yesil-derin);border-radius:10px;
-  padding:6px 10px;font-size:12px;font-weight:600;transition:all .15s;
+  background:#fff;border:1px solid var(--cizgi-guclu);color:var(--murekkep);border-radius:8px;
+  padding:4px 9px;font-size:11.5px;font-weight:600;transition:all .15s;
 }
-.ornek-dugmeleri button:hover{border-color:var(--yesil);background:var(--nane-acik)}
-
+.ornek-dugmeleri button:hover{border-color:var(--murekkep);background:var(--murekkep);color:#fff}
 .gizlilik{
-  margin-top:auto;font-size:12px;color:var(--ikincil);display:flex;gap:9px;line-height:1.45;
-  background:var(--nane-acik);border-radius:14px;padding:11px 12px;color:var(--yesil-derin);
+  font-size:11px;color:var(--ikincil);display:flex;align-items:center;gap:7px;padding:4px 8px;
 }
-.gizlilik svg{flex:none;margin-top:2px;color:var(--yesil-koyu)}
+.gizlilik svg{flex:none;color:var(--yesil-koyu)}
 
 /* ---------- Ana Alan ---------- */
-main{padding:22px 28px 36px;min-width:0;height:100vh;overflow-y:auto}
-.ust{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.ust h1{font-size:26px;color:var(--metin)}
-.ust p{margin:3px 0 0;color:var(--ikincil);font-size:14px}
+main{padding:26px 34px 40px;min-width:0;height:100vh;overflow-y:auto}
+.sayfa-ic{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.ust{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ust h1{font-size:24px;font-weight:750}
+.ust p{margin:3px 0 0;color:var(--ikincil);font-size:13.5px}
 
-.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:18px 20px}
-.kart h2{font-size:18px;margin-bottom:4px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:20px 22px}
+.kart h2{font-size:16px;font-weight:700;margin-bottom:3px}
 .kart .aciklama{color:var(--ikincil);font-size:13px;margin:0 0 14px}
 .yigin{display:flex;flex-direction:column;gap:16px}
 
-/* ---------- Hero / Calismaya Basla ---------- */
-.hero{
-  background:linear-gradient(135deg,#059669 0%,#10B981 55%,#34D399 100%);
-  color:#fff;border-radius:20px;padding:22px 26px;
-  display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;
-  box-shadow:0 12px 28px rgba(16,185,129,.22);position:relative;overflow:hidden;
+/* ---------- Studyo Ana Karti (Sicak Apple Minimalist) ---------- */
+.studyo{
+  background:linear-gradient(135deg,#FFFFFF 52%, #FFFBF2 100%);
+  border:1px solid var(--cizgi);border-radius:24px;padding:28px 32px;
+  box-shadow:var(--golge-buyuk);
+  display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center;
+  position:relative;overflow:hidden;
 }
-.hero::after{
-  content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;
-  background:rgba(255,255,255,.12);pointer-events:none;
+.studyo::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(16,185,129,.11),transparent 70%);pointer-events:none;
 }
-.hero-rozet{
-  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
-  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;
+.studyo-rozet{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--yesil-acik);color:var(--yesil-metin);
+  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:12px;
 }
-.hero h1{color:#fff;font-size:25px;line-height:1.2;margin-bottom:6px}
-.hero p{color:#ECFDF5;font-size:14px;margin:0 0 16px;max-width:540px}
-.hero-eylem{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hero-maskot{
-  width:124px;height:124px;display:grid;place-items:center;position:relative;z-index:1;
-  animation:suz 3.4s ease-in-out infinite;
-}
-@keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.studyo h1{font-size:29px;line-height:1.18;font-weight:750;margin-bottom:6px;letter-spacing:-.03em}
+.studyo-soz{color:var(--ikincil);font-size:14.5px;margin:0 0 20px;max-width:480px}
 
+/* Segmented Control (macOS tarzi) */
+.segment-satir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.segment{
+  display:inline-flex;background:var(--kart-yumusak);border:1px solid var(--cizgi);
+  border-radius:12px;padding:3px;gap:2px;
+}
+.segment button{
+  border:0;background:transparent;color:var(--ikincil);border-radius:9px;
+  padding:7px 13px;font-size:13px;font-weight:600;transition:all .16s;
+}
+.segment button:hover{color:var(--murekkep)}
+.segment button.secili{background:#fff;color:var(--murekkep);box-shadow:0 1px 4px rgba(20,23,26,.09)}
+
+.eylem-satir{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dugme{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;
-  border-radius:14px;padding:14px 24px;font-weight:700;font-size:15.5px;
-  background:var(--amber);color:#2A1600;box-shadow:0 6px 18px rgba(245,158,11,.36);
-  transition:transform .16s,box-shadow .16s,filter .16s;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;
+  border-radius:12px;padding:11px 20px;font-weight:650;font-size:14px;
+  background:var(--murekkep);color:#fff;
+  box-shadow:0 4px 14px rgba(20,23,26,.16);
+  transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap;
 }
-.dugme:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,158,11,.46);filter:brightness(1.03)}
-.dugme:disabled{opacity:.6;cursor:wait;transform:none}
-.dugme.buyuk{padding:16px 28px;font-size:16.5px;border-radius:16px}
-.dugme.yesil{background:linear-gradient(135deg,var(--yesil),var(--yesil-koyu));color:#fff;box-shadow:0 8px 20px rgba(16,185,129,.3)}
-.dugme.kirmizi{background:#EF4444;color:#fff;box-shadow:0 8px 20px rgba(239,68,68,.28)}
-.dugme.ikincil{background:var(--nane-acik);color:var(--yesil-derin);box-shadow:none;border:1px solid #C6F1DC}
-.dugme.ikincil:hover{background:var(--nane);box-shadow:none}
-.dugme.seffaf{background:rgba(255,255,255,.18);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.32)}
-.dugme.seffaf:hover{background:rgba(255,255,255,.28)}
-.dugme.aktif-chip{background:var(--yesil);color:#fff;border-color:var(--yesil)}
+.dugme:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,23,26,.22)}
+.dugme:disabled{opacity:.55;cursor:wait;transform:none}
+.dugme.ana{
+  padding:13px 24px;font-size:15px;border-radius:14px;
+  background:linear-gradient(135deg,#10B981,#059669);
+  box-shadow:0 8px 22px rgba(16,185,129,.30);
+}
+.dugme.ana:hover{box-shadow:0 12px 26px rgba(16,185,129,.38)}
+.dugme.kirmizi{background:var(--mercan);color:#fff;box-shadow:0 6px 16px rgba(239,68,68,.24)}
+.dugme.ikincil{background:#fff;color:var(--murekkep);border:1px solid var(--cizgi-guclu);box-shadow:none}
+.dugme.ikincil:hover{background:var(--kart-yumusak);box-shadow:none}
+.dugme.aktif-chip{background:var(--yesil-acik);color:var(--yesil-metin);border-color:rgba(16,185,129,.4)}
 
-/* Ayarlar & Ozet Izgarasi */
-.basla-izgara{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
-.ayar-grup{margin-bottom:18px}
-.ayar-grup:last-child{margin-bottom:0}
-.ayar-baslik{font-size:13px;font-weight:700;color:var(--ikincil);text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px;display:block}
-.hap-satir{display:flex;gap:8px;flex-wrap:wrap}
-.hap{
-  border:1.5px solid var(--cizgi);background:#fff;color:var(--metin);border-radius:12px;
-  padding:9px 14px;font-size:13.5px;font-weight:600;transition:all .15s;
+/* Sagdaki canli maskot + sohbet baloncugu */
+.maskot-alan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;z-index:1}
+.maskot-halka{
+  width:146px;height:146px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(16,185,129,.14) 0%,rgba(251,191,36,.08) 65%,transparent 75%);
+  animation:suz 3.6s ease-in-out infinite;
 }
-.hap:hover{border-color:var(--yesil);background:var(--nane-acik)}
-.hap.secili{border-color:var(--yesil);background:var(--nane-acik);color:var(--yesil-derin);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+@keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mini-balon{
+  position:relative;background:#fff;border:1px solid var(--cizgi-guclu);border-radius:12px;
+  padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--murekkep);
+  box-shadow:0 4px 12px rgba(20,23,26,.06);text-align:center;
+}
+.mini-balon::before{
+  content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:9px;height:9px;background:#fff;border-left:1px solid var(--cizgi-guclu);border-top:1px solid var(--cizgi-guclu);
+}
 
-.anahtar-kutu{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  background:var(--nane-acik);border:1.5px solid #A7F3D0;border-radius:16px;padding:14px 16px;
+/* Acilir yuzen pencere ayarlari (temiz & gizlenebilir) */
+.ayar-cekmecesi{
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--cizgi);
+  display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;
 }
-.anahtar-kutu b{display:block;font-size:14.5px;color:var(--yesil-derin)}
-.anahtar-kutu small{display:block;font-size:12.5px;color:var(--ikincil);margin-top:2px}
-.switch{position:relative;width:50px;height:28px;flex:none}
+.ayar-cekmecesi.gizli{display:none}
+.ayar-etiket{font-size:11.5px;font-weight:600;color:var(--ikincil);display:block;margin-bottom:5px}
+.switch-satir{display:flex;align-items:center;gap:10px}
+.switch-satir b{font-size:13px;display:block}
+.switch-satir small{font-size:11.5px;color:var(--ikincil);display:block}
+.switch{position:relative;width:42px;height:24px;flex:none}
 .switch input{opacity:0;width:0;height:0}
-.switch span{
-  position:absolute;inset:0;border-radius:999px;background:#CBD5E1;transition:.2s;cursor:pointer;
-}
-.switch span::before{
-  content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;
-  background:#fff;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.18);
-}
+.switch span{position:absolute;inset:0;border-radius:999px;background:#D1D5DB;transition:.18s;cursor:pointer}
+.switch span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch input:checked + span{background:var(--yesil)}
-.switch input:checked + span::before{transform:translateX(22px)}
+.switch input:checked + span::before{transform:translateX(18px)}
 
-/* Canli Oturum Paneli */
-.canli-kart{
-  border-radius:26px;padding:28px 30px;background:#fff;border:2px solid var(--yesil);
-  box-shadow:0 14px 36px rgba(16,185,129,.15);transition:border-color .3s,box-shadow .3s;
+/* Alt 3 Ozet Karti (Apple Fitness tarzi) */
+.uclu-kart{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ozet-kutu{
+  background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px;
+  box-shadow:var(--golge);display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  transition:transform .16s,box-shadow .16s;
 }
-.canli-kart.durum-angry{border-color:var(--turuncu);box-shadow:0 14px 36px rgba(249,115,22,.16)}
-.canli-kart.durum-phone{border-color:var(--mercan);box-shadow:0 14px 36px rgba(239,68,68,.18)}
-.canli-kart.durum-sleepy{border-color:var(--mor);box-shadow:0 14px 36px rgba(139,92,246,.16)}
-.canli-kart.durum-surprised{border-color:var(--gok);box-shadow:0 14px 36px rgba(14,165,233,.16)}
-
-.canli-ust{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.canli-yuz-kap{width:132px;height:132px;flex:none;display:grid;place-items:center}
-.canli-bilgi{flex:1;min-width:220px}
-.canli-etiket{
-  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;
-  padding:4px 12px;border-radius:999px;background:var(--nane);color:var(--yesil-derin);
-  letter-spacing:.03em;margin-bottom:8px;
+.ozet-kutu:hover{transform:translateY(-2px);box-shadow:var(--golge-buyuk)}
+.ozet-ust{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ikincil)}
+.ozet-orta{display:flex;align-items:center;gap:14px}
+.ozet-deger{font-size:24px;font-weight:750;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ozet-alt{font-size:12.5px;color:var(--ikincil)}
+.link-btn{
+  border:0;background:none;padding:0;color:var(--yesil-koyu);font-size:12.5px;font-weight:650;
+  display:inline-flex;align-items:center;gap:4px;align-self:flex-start;
 }
-.canli-bilgi h2{font-size:28px;margin-bottom:4px}
-.canli-bilgi p{margin:0;color:var(--ikincil);font-size:15px}
-.canli-kontroller{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--cizgi)}
+.link-btn:hover{text-decoration:underline}
 
-.canli-serit{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--zemin);gap:1px;margin-top:10px}
+/* ---------- Canli Oturum Ekrani ---------- */
+.canli-studyo{
+  background:#fff;border:1.5px solid var(--yesil);border-radius:24px;padding:28px 30px;
+  box-shadow:var(--golge-buyuk);transition:border-color .25s;
+}
+.canli-studyo.durum-angry{border-color:#F97316}
+.canli-studyo.durum-phone{border-color:var(--mercan)}
+.canli-studyo.durum-sleepy{border-color:var(--mor)}
+.canli-studyo.durum-surprised{border-color:var(--gok)}
+.canli-ust{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.kronometre-buyuk{font-size:40px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.canli-serit{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--kart-yumusak);gap:1px;margin-top:8px}
 .canli-serit i{flex:1;display:block;min-width:2px}
-
-.kal-cubuk{height:14px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin:14px 0 8px}
-.kal-cubuk div{height:100%;background:linear-gradient(90deg,var(--yesil),#34D399);transition:width .35s ease;border-radius:999px}
+.canli-kontroller{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--cizgi)}
+.kal-cubuk{height:10px;border-radius:999px;background:var(--kart-yumusak);overflow:hidden;margin:14px 0 8px}
+.kal-cubuk div{height:100%;background:linear-gradient(90deg,var(--yesil),#34D399);transition:width .3s ease;border-radius:999px}
 
 /* ---------- Gostergeler & Oturumlar ---------- */
-.gostergeler{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gosterge{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:16px 18px}
-.gosterge small{color:var(--ikincil);font-size:12.5px;font-weight:600;display:block}
-.gosterge b{font-size:28px;font-weight:800;color:var(--yesil-derin);line-height:1.25;display:block;margin-top:2px}
-.gosterge em{font-style:normal;font-size:12.5px;color:var(--ikincil)}
+.gostergeler{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gosterge{background:var(--kart);border:1px solid var(--cizgi);border-radius:15px;padding:14px 16px;box-shadow:var(--golge)}
+.gosterge small{color:var(--ikincil);font-size:12px;font-weight:600;display:block}
+.gosterge b{font-size:24px;font-weight:750;color:var(--murekkep);line-height:1.25;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.gosterge em{font-style:normal;font-size:12px;color:var(--ikincil)}
 
-.izgara{display:grid;grid-template-columns:336px 1fr;gap:24px;align-items:start}
-.filtreler{display:flex;gap:6px;margin-bottom:12px}
-.filtreler button{
-  flex:1;border:1px solid var(--cizgi);background:#fff;color:var(--ikincil);border-radius:10px;
-  padding:7px 8px;font-size:12.5px;font-weight:700;
-}
-.filtreler button.aktif{background:var(--yesil-derin);color:#fff;border-color:var(--yesil-derin)}
+.izgara{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.filtreler{display:flex;background:var(--kart-yumusak);border:1px solid var(--cizgi);border-radius:10px;padding:3px;gap:2px;margin-bottom:10px}
+.filtreler button{flex:1;border:0;background:transparent;color:var(--ikincil);border-radius:7px;padding:6px;font-size:12px;font-weight:650}
+.filtreler button.aktif{background:#fff;color:var(--murekkep);box-shadow:0 1px 3px rgba(20,23,26,.08)}
 
-.liste{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 210px);overflow:auto;padding:2px 4px 8px 2px}
+.liste{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 175px);overflow:auto;padding-right:2px}
 .oturum{
-  display:flex;align-items:center;gap:14px;background:var(--kart);border:1.5px solid var(--cizgi);
-  border-radius:16px;padding:13px 14px;text-align:left;box-shadow:0 2px 6px rgba(15,23,42,.03);
-  transition:all .16s;
+  display:flex;align-items:center;gap:12px;background:var(--kart);border:1px solid var(--cizgi);
+  border-radius:14px;padding:11px 12px;text-align:left;transition:all .15s;
 }
-.oturum:hover{border-color:var(--yesil);transform:translateY(-1px);box-shadow:var(--golge-hover)}
-.oturum.secili{border-color:var(--yesil-koyu);background:var(--nane-acik)}
+.oturum:hover{border-color:var(--cizgi-guclu);background:#fff}
+.oturum.secili{border-color:var(--murekkep);background:#fff;box-shadow:0 4px 14px rgba(20,23,26,.07)}
 .oturum .bilgi{flex:1;min-width:0}
-.oturum b{display:block;font-size:14.5px;color:var(--metin)}
-.oturum small{color:var(--ikincil);font-size:12.5px}
-.etiketler{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.etiket{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F1F5F9;color:var(--ikincil)}
-.etiket.ornek{background:var(--amber-acik);color:#92400E}
-.etiket.hazir{background:var(--nane);color:var(--yesil-derin)}
+.oturum b{display:block;font-size:13.5px;color:var(--murekkep)}
+.oturum small{color:var(--ikincil);font-size:12px}
+.etiketler{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.etiket{font-size:10.5px;font-weight:650;padding:2px 7px;border-radius:999px;background:var(--kart-yumusak);color:var(--ikincil)}
+.etiket.ornek{background:var(--seftali-acik);color:var(--seftali-metin)}
+.etiket.hazir{background:var(--yesil-acik);color:var(--yesil-metin)}
 .etiket.tel{background:var(--mercan-acik);color:#991B1B}
 
-.halka{position:relative;width:54px;height:54px;flex:none}
+.halka{position:relative;width:48px;height:48px;flex:none}
 .halka svg{transform:rotate(-90deg)}
-.halka span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--yesil-derin)}
+.halka span{position:absolute;inset:0;display:grid;place-items:center;font-weight:750;font-size:12px;color:var(--murekkep);font-variant-numeric:tabular-nums}
 
-.oturum-baslik{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.oturum-baslik h2{font-size:25px}
+.oturum-baslik{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oturum-baslik h2{font-size:21px}
 
-/* Zaman Cizgisi & Cubuk Grafik */
-.cizgi{display:block;width:100%;height:46px;border-radius:12px;overflow:hidden;background:var(--zemin)}
-.eksen{display:flex;justify-content:space-between;font-size:12px;color:var(--ikincil);margin-top:6px}
-.gosterim{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px}
-.gosterim span{display:flex;align-items:center;gap:7px;font-weight:600}
-.gosterim i{width:12px;height:12px;border-radius:4px;display:inline-block}
+/* Grafikler */
+.cizgi{display:block;width:100%;height:38px;border-radius:10px;overflow:hidden;background:var(--kart-yumusak)}
+.eksen{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ikincil);margin-top:5px}
+.gosterim{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px}
+.gosterim span{display:flex;align-items:center;gap:6px;font-weight:600}
+.gosterim i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .gosterim em{font-style:normal;color:var(--ikincil);font-weight:500}
 
-.cubuklar{position:relative;height:175px;display:flex;align-items:flex-end;gap:4px;padding-top:24px;border-bottom:1px solid #CBD5E1}
-.cubuklar .izgara-cizgi{position:absolute;left:0;right:0;border-top:1px dashed var(--cizgi);font-size:11px;color:#94A3B8;pointer-events:none}
-.cubuklar .izgara-cizgi span{position:absolute;right:0;top:-16px}
-.cubuk{flex:1;min-width:6px;border-radius:6px 6px 0 0;position:relative;transition:filter .15s}
-.cubuk:hover{filter:brightness(.9)}
-.cubuk .deger{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:var(--metin);white-space:nowrap}
-.cubuk-alt{display:flex;gap:4px;margin-top:6px}
-.cubuk-alt span{flex:1;min-width:6px;text-align:center;font-size:11.5px;color:var(--ikincil);white-space:nowrap}
-details.tablo{margin-top:12px;font-size:13px;color:var(--ikincil)}
+.cubuklar{position:relative;height:156px;display:flex;align-items:flex-end;gap:4px;padding-top:22px;border-bottom:1px solid var(--cizgi-guclu)}
+.cubuklar .izgara-cizgi{position:absolute;left:0;right:0;border-top:1px dashed var(--cizgi);font-size:10.5px;color:var(--silik);pointer-events:none}
+.cubuklar .izgara-cizgi span{position:absolute;right:0;top:-15px}
+.cubuk{flex:1;min-width:6px;border-radius:5px 5px 0 0;position:relative;transition:opacity .15s}
+.cubuk:hover{opacity:.82}
+.cubuk .deger{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--murekkep);white-space:nowrap}
+.cubuk-alt{display:flex;gap:4px;margin-top:5px}
+.cubuk-alt span{flex:1;min-width:6px;text-align:center;font-size:11px;color:var(--ikincil);white-space:nowrap}
+details.tablo{margin-top:10px;font-size:12.5px;color:var(--ikincil)}
 details.tablo summary{cursor:pointer;font-weight:600}
 details.tablo table{border-collapse:collapse;margin-top:8px}
-details.tablo td,details.tablo th{padding:4px 16px 4px 0;text-align:left}
+details.tablo td,details.tablo th{padding:3px 14px 3px 0;text-align:left}
 
 .ipucu-kutu{
-  position:fixed;pointer-events:none;background:#0F172A;color:#fff;font-size:12.5px;padding:7px 11px;
-  border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .1s;z-index:50;max-width:250px;
+  position:fixed;pointer-events:none;background:var(--murekkep);color:#fff;font-size:12px;padding:6px 10px;
+  border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .1s;z-index:50;max-width:240px;
 }
 
 /* Rapor & Plan */
 .cta{
-  display:flex;align-items:center;gap:22px;
-  background:linear-gradient(135deg,#065F46,#059669);color:#fff;
-  border-radius:22px;padding:26px 28px;box-shadow:var(--golge);
+  display:flex;align-items:center;gap:18px;
+  background:linear-gradient(135deg,#14171A,#232930);color:#fff;
+  border-radius:18px;padding:22px 24px;box-shadow:var(--golge);
 }
-.cta h2{color:#fff;font-size:22px}
-.cta p{margin:6px 0 0;color:#D1FAE5;font-size:14px}
+.cta h2{color:#fff;font-size:18px}
+.cta p{margin:4px 0 0;color:#CBD5E1;font-size:13px}
 .cta .yazi{flex:1}
 
-.uyari{display:flex;gap:10px;align-items:flex-start;background:var(--amber-acik);color:#78350F;border-radius:14px;padding:12px 15px;font-size:13.5px;margin-top:14px}
-.ilerleme{background:var(--kart);border:1px solid var(--cizgi);border-radius:22px;box-shadow:var(--golge);padding:24px 28px}
-.adimlar{list-style:none;margin:16px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}
-.adimlar li{display:flex;align-items:center;gap:12px;color:#94A3B8;transition:color .2s}
-.adimlar li.oldu{color:var(--metin);font-weight:600}
-.adimlar li.suruyor{color:var(--yesil-derin);font-weight:700}
-.adim-ikon{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--zemin)}
+.uyari{display:flex;gap:9px;align-items:flex-start;background:var(--seftali-acik);color:var(--seftali-metin);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:11px 14px;font-size:13px;margin-top:12px}
+.ilerleme{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:22px 24px}
+.adimlar{list-style:none;margin:14px 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}
+.adimlar li{display:flex;align-items:center;gap:10px;color:var(--silik);font-size:13.5px}
+.adimlar li.oldu{color:var(--murekkep);font-weight:600}
+.adimlar li.suruyor{color:var(--yesil-metin);font-weight:700}
+.adim-ikon{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--kart-yumusak)}
 .oldu .adim-ikon{background:var(--yesil);color:#fff}
-.suruyor .adim-ikon{background:none;border:2.5px solid var(--nane);border-top-color:var(--yesil-koyu);animation:don .9s linear infinite}
+.suruyor .adim-ikon{background:none;border:2px solid var(--yesil-acik);border-top-color:var(--yesil);animation:don .85s linear infinite}
 @keyframes don{to{transform:rotate(360deg)}}
-.cubuk-ilerleme{height:9px;border-radius:99px;background:var(--zemin);overflow:hidden}
-.cubuk-ilerleme div{height:100%;width:0;background:linear-gradient(90deg,var(--yesil),#34D399);border-radius:99px;transition:width .9s ease}
-.sure-yazi{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ikincil);margin-top:8px}
+.cubuk-ilerleme{height:7px;border-radius:99px;background:var(--kart-yumusak);overflow:hidden}
+.cubuk-ilerleme div{height:100%;width:0;background:var(--yesil);border-radius:99px;transition:width .8s ease}
+.sure-yazi{display:flex;justify-content:space-between;font-size:12px;color:var(--ikincil);margin-top:7px}
 
-.rapor{display:flex;flex-direction:column;gap:18px}
+.rapor{display:flex;flex-direction:column;gap:16px}
 .rapor-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.rapor-ust small{color:var(--ikincil)}
-.ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.degerlendirme{border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
-.degerlendirme.iyi{background:var(--nane-acik);border:1px solid #A7F3D0}
-.degerlendirme.gel{background:var(--amber-acik);border:1px solid #FDE68A}
-.degerlendirme b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
-.degerlendirme.iyi b{color:var(--yesil-derin)}
-.degerlendirme.gel b{color:#92400E}
-.d-ikon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.rapor-ust small{color:var(--ikincil);font-size:12px}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.degerlendirme{border-radius:14px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;font-size:13.5px}
+.degerlendirme.iyi{background:var(--yesil-acik);border:1px solid rgba(16,185,129,.22)}
+.degerlendirme.gel{background:var(--seftali-acik);border:1px solid rgba(245,158,11,.24)}
+.degerlendirme b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.degerlendirme.iyi b{color:var(--yesil-metin)}
+.degerlendirme.gel b{color:var(--seftali-metin)}
+.d-ikon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
 .iyi .d-ikon{background:var(--yesil)}
-.gel .d-ikon{background:var(--amber);color:#2A1600}
-.odak-noktasi{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ikincil)}
-.odak-noktasi b{color:var(--yesil-derin);font-size:15.5px}
-.ipuclari{display:flex;flex-direction:column;gap:12px}
-.ipucu{display:flex;gap:16px;align-items:flex-start;background:var(--zemin);border:1px solid var(--cizgi);border-radius:16px;padding:16px 18px}
-.ipucu .sira{font-size:24px;color:var(--yesil);line-height:1;font-weight:800;width:24px;flex:none}
-.ipucu p{margin:0 0 8px;font-size:15px}
-.kaynak-cip{display:inline-flex;gap:6px;align-items:center;font-size:12px;background:#fff;border:1px solid var(--cizgi);color:var(--yesil-derin);padding:3px 10px;border-radius:999px;font-weight:700}
+.gel .d-ikon{background:var(--seftali);color:#2A1600}
+.odak-noktasi{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ikincil)}
+.odak-noktasi b{color:var(--murekkep)}
+.ipuclari{display:flex;flex-direction:column;gap:10px}
+.ipucu{display:flex;gap:14px;align-items:flex-start;background:var(--zemin);border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px}
+.ipucu .sira{font-size:20px;color:var(--yesil);line-height:1.1;font-weight:750;width:20px;flex:none}
+.ipucu p{margin:0 0 7px;font-size:14px}
+.kaynak-cip{display:inline-flex;gap:5px;align-items:center;font-size:11.5px;background:#fff;border:1px solid var(--cizgi);color:var(--yesil-metin);padding:2px 9px;border-radius:999px;font-weight:600}
 .kaynak-cip.alinti{color:var(--ikincil);margin-left:4px}
-.kaynaklar{font-size:13px;color:var(--ikincil)}
-.kaynaklar ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.kaynaklar b{color:var(--metin)}
-.not-uretken{font-size:12.5px;color:var(--ikincil);display:flex;gap:8px;align-items:center}
+.kaynaklar{font-size:12.5px;color:var(--ikincil)}
+.kaynaklar ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.kaynaklar b{color:var(--murekkep)}
+.not-uretken{font-size:12px;color:var(--ikincil);display:flex;gap:7px;align-items:center}
 
-.iskelet-ciplari{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.iskelet-ciplari span{background:var(--nane-acik);color:var(--yesil-derin);border:1px solid #A7F3D0;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700}
-.gunluk{display:grid;grid-template-columns:72px 1fr;gap:0 16px;margin-top:8px}
-.gunluk .saat{font-size:13px;color:var(--ikincil);text-align:right;padding-top:9px;font-weight:600}
-.gunluk .blok{border-radius:12px;padding:10px 14px;margin:3px 0;font-size:14px;display:flex;justify-content:space-between}
-.blok.calisma{background:var(--nane-acik);color:var(--yesil-derin);font-weight:700;border-left:4px solid var(--yesil)}
-.blok.mola{background:#F8FAFC;color:var(--ikincil);border-left:4px solid var(--bos);padding-top:6px;padding-bottom:6px;font-size:13px}
-.blok.ara{background:none;border-left:4px dotted var(--bos);color:#94A3B8;font-size:12.5px;padding:3px 14px}
-.gunler{display:flex;gap:6px;margin:6px 0 12px}
-.gunler span{font-size:12.5px;font-weight:700;background:var(--yesil-derin);color:#fff;border-radius:9px;padding:4px 11px}
-.plan-notlari{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.plan-notlari div{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.iskelet-ciplari{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.iskelet-ciplari span{background:var(--kart-yumusak);color:var(--murekkep);border:1px solid var(--cizgi);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+.gunluk{display:grid;grid-template-columns:64px 1fr;gap:0 14px;margin-top:8px}
+.gunluk .saat{font-size:12px;color:var(--ikincil);text-align:right;padding-top:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.gunluk .blok{border-radius:10px;padding:8px 13px;margin:3px 0;font-size:13.5px;display:flex;justify-content:space-between}
+.blok.calisma{background:var(--yesil-acik);color:var(--yesil-metin);font-weight:650;border-left:3px solid var(--yesil)}
+.blok.mola{background:var(--kart-yumusak);color:var(--ikincil);border-left:3px solid var(--bos);padding-top:5px;padding-bottom:5px;font-size:12.5px}
+.blok.ara{background:none;border-left:3px dotted var(--bos);color:var(--silik);font-size:12px;padding:3px 13px}
+.gunler{display:flex;gap:5px;margin:6px 0 10px}
+.gunler span{font-size:11.5px;font-weight:650;background:var(--murekkep);color:#fff;border-radius:7px;padding:3px 9px}
+.plan-notlari{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.plan-notlari div{display:flex;gap:9px;font-size:13px;align-items:flex-start}
 
-.bos-durum{text-align:center;padding:54px 28px}
-.bos-durum h2{font-size:24px;margin:14px 0 8px}
-.bos-durum p{color:var(--ikincil);max-width:500px;margin:0 auto 20px}
+.bos-durum{text-align:center;padding:46px 24px}
+.bos-durum h2{font-size:21px;margin:12px 0 6px}
+.bos-durum p{color:var(--ikincil);max-width:440px;margin:0 auto 18px;font-size:13.5px}
 .bos-durum .dugmeler{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.hata{background:var(--mercan-acik);color:#991B1B;border-radius:14px;padding:13px 16px;margin-top:12px;font-size:14px;font-weight:600}
+.hata{background:var(--mercan-acik);color:#991B1B;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:600}
 .yukleniyor{color:var(--ikincil);padding:34px;text-align:center;font-weight:600}
 
-/* ---------- Raporlarim: sade, sirali okuma ---------- */
-.gun-baslik{font-size:12px;font-weight:800;color:var(--ikincil);text-transform:uppercase;letter-spacing:.06em;margin:10px 4px 2px}
-.gun-baslik:first-child{margin-top:0}
-.oturum .rapor-isaret{font-size:11.5px;font-weight:700;color:#94A3B8;white-space:nowrap}
-.oturum .rapor-isaret.var{color:var(--yesil-koyu)}
-.detay-baslik{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.detay-baslik small{color:var(--ikincil);font-weight:700;font-size:13px}
-.detay-baslik h2{font-size:26px}
-.bolum{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--yesil-derin);
-  text-transform:uppercase;letter-spacing:.06em;margin:8px 0 -10px}
-.bolum span{width:24px;height:24px;border-radius:50%;background:var(--yesil-derin);color:#fff;display:grid;place-items:center;font-size:12.5px;letter-spacing:0}
-.bolum::after{content:"";flex:1;height:1px;background:var(--cizgi)}
-.ozet-kart{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.ozet-kart .yazi{flex:1;min-width:260px}
-.ozet-cumle{font-size:18px;font-weight:700;margin:0 0 14px;line-height:1.4}
-.olgular{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.olgular div{background:var(--zemin);border-radius:12px;padding:9px 12px}
-.olgular small{display:block;font-size:12px;color:var(--ikincil);font-weight:600}
-.olgular b{font-size:17px;color:var(--metin)}
-.koc-kart{display:flex;flex-direction:column;gap:18px}
-.koc-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.koc-kimlik{display:flex;align-items:center;gap:12px}
-.koc-kimlik b{display:block;font-size:17px}
-.koc-kimlik small{color:var(--ikincil);font-size:12.5px}
-.arac{display:flex;gap:8px;flex-wrap:wrap}
-.dugme.kucuk{padding:8px 13px;font-size:13.5px;border-radius:11px;gap:7px}
-.oneri-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.oneri-ust h3{font-size:17px}
-.odak-cip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:var(--nane-acik);color:var(--yesil-derin);border:1px solid #A7F3D0;border-radius:999px;padding:4px 12px}
-ol.ipuclari{list-style:none;margin:0;padding:0}
-.kaynak-detay{font-size:13px;color:var(--ikincil);border-top:1px solid var(--cizgi);padding-top:12px}
-.kaynak-detay summary{cursor:pointer;font-weight:700;color:var(--yesil-derin)}
-.kaynak-detay ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.kaynak-detay b{color:var(--metin)}
-.dosya-yeri{font-size:12.5px;color:var(--ikincil);background:var(--zemin);border-radius:10px;padding:8px 12px;word-break:break-all}
-.dosya-yeri code{font-family:Consolas,monospace;color:var(--metin)}
-.bekle-kart{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.gun-sekmeler{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
-.gun-sekme{border:1.5px solid var(--cizgi);background:#fff;border-radius:14px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:all .15s}
-.gun-sekme:hover{border-color:var(--yesil)}
-.gun-sekme b{font-size:15px}
-.gun-sekme small{font-size:11.5px;color:var(--ikincil)}
-.gun-sekme em{font-style:normal;font-size:12px;font-weight:700;color:var(--yesil-derin)}
-.gun-sekme.genel{background:#F8FAFC}
-.gun-sekme.genel em{color:#94A3B8}
-.gun-sekme.secili{border-color:var(--yesil);background:var(--nane-acik);box-shadow:0 0 0 3px rgba(16,185,129,.15)}
-.gun-neden{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:4px}
-.gun-neden svg{flex:none;margin-top:2px}
-.gun-neden.veri{background:var(--nane-acik);color:var(--yesil-derin)}
-.gun-neden.genel{background:#F1F5F9;color:var(--ikincil)}
-.gun-neden b{color:var(--metin)}
-.tablo-sar{overflow-x:auto}
-.hafta-tablo{width:100%;border-collapse:collapse;font-size:14px}
-.hafta-tablo th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ikincil);padding:10px 12px;border-bottom:2px solid var(--cizgi);white-space:nowrap}
-.hafta-tablo td{padding:11px 12px;border-bottom:1px solid var(--cizgi);vertical-align:top}
-.hafta-tablo small{color:var(--ikincil)}
-.hafta-tablo tbody tr{cursor:pointer;transition:background .12s}
-.hafta-tablo tbody tr:hover{background:var(--nane-acik)}
-.hafta-tablo tr.genel td{color:var(--ikincil)}
-.hafta-tablo tfoot td{font-weight:800;border-bottom:0;padding-top:14px}
-.saat-cip{display:inline-block;background:var(--nane-acik);color:var(--yesil-derin);border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700;margin:2px 4px 2px 0;white-space:nowrap}
-tr.genel .saat-cip{background:#F1F5F9;color:var(--ikincil)}
-.bekle-kart p{margin:4px 0 0;color:var(--ikincil);font-size:14px}
-
-@media (max-width:1180px){
-  .olgular{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:1180px){
-  .izgara,.basla-izgara{grid-template-columns:1fr}
+@media (max-width:1020px){
+  .izgara,.uclu-kart{grid-template-columns:1fr}
+  .ayar-cekmecesi{grid-template-columns:1fr}
   .liste{max-height:none}
   .gostergeler{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:820px){
-  body{grid-template-columns:1fr;height:auto;overflow:auto}
-  aside{position:static;height:auto}
-  main{padding:18px 14px;height:auto;overflow:visible}
-  .hero{grid-template-columns:1fr;text-align:left}
-  .hero-maskot{display:none}
+@media (max-width:780px){
+  html,body{height:auto;overflow:auto}
+  body{grid-template-columns:1fr}
+  aside{height:auto}
+  main{padding:18px 16px;height:auto;overflow:visible}
+  .studyo{grid-template-columns:1fr}
+  .maskot-alan{display:none}
   .ikili{grid-template-columns:1fr}
-  .gun-sekmeler{grid-template-columns:repeat(4,1fr)}
-  .cta{flex-direction:column;align-items:flex-start}
 }
 @media print{
-  body{display:block;background:#fff}
+  html,body{display:block;background:#fff;height:auto;overflow:visible}
   aside,.liste,.filtreler,.no-print,.cta,.dugme{display:none!important}
   .izgara{display:block}
-  .kart,.gosterge,.ilerleme{box-shadow:none;border:1px solid var(--cizgi)}
-  main{padding:0}
+  .kart,.gosterge{box-shadow:none;border:1px solid var(--cizgi)}
+  main{padding:0;height:auto;overflow:visible}
 }
 </style>
 </head>
@@ -431,43 +398,44 @@ tr.genel .saat-cip{background:#F1F5F9;color:var(--ikincil)}
 <aside>
   <div class="marka">
     <div class="marka-logo" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 44 44">
+      <svg width="24" height="24" viewBox="0 0 44 44">
         <circle cx="22" cy="22" r="19" fill="#ECFDF5"/>
         <circle cx="15.5" cy="18.5" r="2.7" fill="#065F46"/>
         <circle cx="28.5" cy="18.5" r="2.7" fill="#065F46"/>
         <path d="M13.5 26.5c2.2 3.5 5.2 5 8.5 5s6.3-1.5 8.5-5" stroke="#065F46" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
-    <div><b>Odak Buddy</b><span>Kişisel odak arkadaşın</span></div>
+    <div><b>Odak Buddy</b><span>Çalışma Stüdyosu</span></div>
   </div>
 
   <nav>
     <button data-git="calis" class="aktif">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-      <span class="nav-yazi">Çalışmaya Başla<small>Kamerayla odak takibi</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+      <span>Odaklan</span>
       <span class="canli-rozet" id="navCanliRozet" style="display:none">CANLI</span>
     </button>
     <button data-git="oturumlar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-      <span class="nav-yazi">Raporlarım<small>Her çalışmanın raporu</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+      <span>Raporlar</span>
     </button>
     <button data-git="plan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>
-      <span class="nav-yazi">Koçluk<small>Ders programı ve ipuçları</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+      <span>Haftalık Plan</span>
     </button>
   </nav>
 
-  <div class="durum-kart" id="durum">
-    <div class="durum-satir"><span class="nokta"></span><span>Sistem kontrol ediliyor…</span></div>
-  </div>
-
-  <div class="gizlilik">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-    <span><b>%100 Yerel:</b> Fotoğraf kaydedilmez, her şey bu bilgisayarda çalışır.</span>
+  <div class="yan-alt">
+    <div class="durum-kart" id="durum">
+      <div class="durum-satir"><span class="nokta"></span><span>Hazırlanıyor…</span></div>
+    </div>
+    <div class="gizlilik">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <span>%100 yerel · fotoğraf kaydedilmez</span>
+    </div>
   </div>
 </aside>
 
-<main id="ana"><div class="yukleniyor">Yükleniyor…</div></main>
+<main id="ana"><div class="yukleniyor">Açılıyor…</div></main>
 <div class="ipucu-kutu" id="ipucuKutu" role="tooltip"></div>
 
 <script>
@@ -476,8 +444,14 @@ const DURUM = {
   1:{ad:"Odaklı", renk:"#10B981"},
   2:{ad:"Başka yere bakıyor", renk:"#F59E0B"},
   3:{ad:"Aşağı bakıyor / telefon", renk:"#EF4444"},
-  4:{ad:"Masada değil", renk:"#CBD5E1"},
+  4:{ad:"Masada değil", renk:"#D4D8DF"},
 };
+const MOTIVASYON = [
+  "Küçük bir 25 dakika bile bütün günün ritmini değiştirir.",
+  "Mükemmel olmaya gerek yok, başlamak en büyük adım.",
+  "Sadece bu seansa odaklan — gerisi kendiliğinden gelir.",
+  "Telefonu kenara koy, zihnin ne kadar rahatlayacak gör.",
+];
 const TAHMINI_SN = 45;
 const ana = document.getElementById("ana");
 
@@ -489,6 +463,7 @@ let oturumFiltre = "hepsi";
 let uretimSuruyor = false;
 let canliTakipTimer = null;
 let oncekiCanliAktif = false;
+let ayarAcik = false;
 
 const ayarlar = {
   hedef_dk: Number(localStorage.getItem("ob_hedef") || 25),
@@ -522,10 +497,11 @@ function kronometre(sn){
 function gunAdi(iso){ return new Date(iso).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}); }
 function selamlama(){
   const h = new Date().getHours();
-  if (h < 12) return "Günaydın! Harika bir odak seansına hazır mısın?";
-  if (h < 18) return "Harika bir öğleden sonra! Odaklanmaya başlayalım.";
-  return "İyi akşamlar! Bugünü güçlü bir seansla tamamla.";
+  if (h < 12) return "Günaydın, odaklanmaya hazır mısın?";
+  if (h < 18) return "Harika bir çalışma seansı başlatalım.";
+  return "İyi akşamlar, günü güçlü tamamla.";
 }
+function gununSozu(){ return MOTIVASYON[new Date().getDate() % MOTIVASYON.length]; }
 async function al(yol){
   const r = await fetch(yol);
   const v = await r.json();
@@ -544,20 +520,21 @@ async function gonder(yol, govde){
 }
 
 const ikon = {
-  tik:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  ok:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>',
-  yildiz:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>',
-  hedef:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#059669"/></svg>',
-  uyari:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
-  telefon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
-  saat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  yazici:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>',
-  yenile:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>',
-  oynat:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
-  durdur:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+  tik:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>',
+  yildiz:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>',
+  hedef:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#059669"/></svg>',
+  uyari:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+  telefon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+  saat:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  yazici:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>',
+  yenile:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>',
+  oynat:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  durdur:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+  ayar:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
 };
 
-function buddySvg(tur="happy", boyut=124){
+function buddySvg(tur="happy", boyut=116){
   const palet = {
     happy:{bg:"#D1FAE5", yuz:"#34D399", kenar:"#059669", goz:"#064E3B", yanak:"#FCA5A5"},
     angry:{bg:"#FFEDD5", yuz:"#FB923C", kenar:"#EA580C", goz:"#7C2D12", yanak:"none"},
@@ -589,19 +566,18 @@ function buddySvg(tur="happy", boyut=124){
   return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 120 120" aria-hidden="true">
     <circle cx="60" cy="60" r="56" fill="${palet.bg}"/>
     <circle cx="60" cy="60" r="46" fill="${palet.yuz}" stroke="${palet.kenar}" stroke-width="4"/>
-    <ellipse cx="48" cy="36" rx="22" ry="12" fill="#fff" opacity=".22"/>
+    <ellipse cx="48" cy="36" rx="22" ry="12" fill="#fff" opacity=".24"/>
     ${kas}${gozler}${agiz}
   </svg>`;
 }
 
-function halka(yuzde, boyut=54){
-  const r=(boyut-8)/2, c=2*Math.PI*r, d=c*Math.max(0,Math.min(100,yuzde))/100;
+function halka(yuzde, boyut=48){
+  const r=(boyut-7)/2, c=2*Math.PI*r, d=c*Math.max(0,Math.min(100,yuzde))/100;
   const renk = yuzde >= 75 ? "#10B981" : yuzde >= 50 ? "#F59E0B" : "#EF4444";
-  const kalin = boyut >= 80 ? 9 : 6;
   return `<div class="halka" style="width:${boyut}px;height:${boyut}px" aria-label="Odak yüzde ${yuzde}">
-    <svg width="${boyut}" height="${boyut}"><circle cx="${boyut/2}" cy="${boyut/2}" r="${r}" fill="none" stroke="#E2ECE7" stroke-width="${kalin}"/>
-    <circle cx="${boyut/2}" cy="${boyut/2}" r="${r}" fill="none" stroke="${renk}" stroke-width="${kalin}" stroke-linecap="round"
-      stroke-dasharray="${d} ${c}"/></svg><span style="font-size:${(boyut < 60 ? 11 : Math.round(boyut/4.4))}px">%${yuzde}</span></div>`;
+    <svg width="${boyut}" height="${boyut}"><circle cx="${boyut/2}" cy="${boyut/2}" r="${r}" fill="none" stroke="#ECECE7" stroke-width="5"/>
+    <circle cx="${boyut/2}" cy="${boyut/2}" r="${r}" fill="none" stroke="${renk}" stroke-width="5" stroke-linecap="round"
+      stroke-dasharray="${d} ${c}"/></svg><span>%${yuzde}</span></div>`;
 }
 
 /* Ipucu kutusu */
@@ -638,23 +614,22 @@ async function durumYenile(){
   try { durumBilgisi = await al("/api/durum"); } catch(e){ durumBilgisi = null; }
   const d = durumBilgisi, el = document.getElementById("durum");
   if (!d){
-    el.innerHTML = '<div class="durum-satir"><span class="nokta kotu"></span><span>Sunucuya ulaşılamadı.<small>15_ODAK_BUDDY_WEB.bat ile yeniden aç.</small></span></div>';
+    el.innerHTML = '<div class="durum-satir"><span class="nokta kotu"></span><span>Bağlantı koptu.<small>Uygulamayı yeniden aç.</small></span></div>';
     return;
   }
-  const ai = !d.ollama ? ['kotu','Yerel AI (Ollama) kapalı','Başlat menüsünden Ollama\'yı açabilirsin.']
-    : d.eksik_model.length ? ['kotu','Model eksik', '7_KOC_KURULUM.bat ile indir: '+d.eksik_model.join(", ")]
-    : ['iyi','Yerel Koç AI hazır', d.llm_model + ' · internetsiz'];
+  const ai = d.ollama && !d.eksik_model.length ? ['iyi','Odak Koçu hazır','Yerel AI + RAG']
+    : ['iyi','Odak Koçu hazır','Hızlı kaynaklı ipuçları'];
   el.innerHTML = `
     <div class="durum-satir"><span class="nokta ${ai[0]}"></span><span><b>${esc(ai[1])}</b><small>${esc(ai[2])}</small></span></div>
-    <div class="durum-satir"><span class="nokta ${d.gercek_oturum?'iyi':'kotu'}"></span><span><b>${d.gercek_oturum} gerçek oturum</b>
-      <small>${d.ornek_oturum ? d.ornek_oturum+" örnek oturum da var" : "örnek veri yok"}</small></span></div>
-    <div class="ornek-dugmeleri">${d.ornek_oturum ? '<button data-ornek="sil">Örnek veriyi sil</button>' : '<button data-ornek="olustur">Örnek veriyle dene</button>'}</div>`;
+    <div class="durum-satir"><span class="nokta ${d.gercek_oturum?'iyi':'kotu'}"></span><span><b>${d.gercek_oturum} çalışma kaydı</b>
+      <small>${d.ornek_oturum ? d.ornek_oturum+" örnek kayıt var" : "örnek veri yok"}</small></span></div>
+    <div class="ornek-dugmeleri">${d.ornek_oturum ? '<button data-ornek="sil">Örnekleri temizle</button>' : '<button data-ornek="olustur">Örnek veri ekle</button>'}</div>`;
   document.getElementById("navCanliRozet").style.display = d.canli_aktif ? "inline-block" : "none";
 }
 
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-ornek]"); if (!b) return;
-  if (b.dataset.ornek === "sil" && !confirm("Örnek oturumlar silinsin mi? Gerçek oturumların silinmez.")) return;
+  if (b.dataset.ornek === "sil" && !confirm("Örnek oturumlar silinsin mi? Kendi kayıtların silinmez.")) return;
   b.disabled = true;
   try { await gonder("/api/ornek?islem=" + b.dataset.ornek); } catch(err){ alert(err.message); }
   seciliId = null; await durumYenile(); yonlendir();
@@ -680,13 +655,13 @@ function yonlendir(){
   return calisSayfasi();
 }
 
-/* ---------- 1. CALISMAYA BASLA (CANLI ODAK) ---------- */
+/* ---------- 1. ODAKLAN (ANA STUDYO) ---------- */
 async function calisSayfasi(){
   try {
     const [cd, ol] = await Promise.all([al("/api/canli/durum"), al("/api/oturumlar")]);
     canliBilgisi = cd; oturumListesi = ol;
   } catch(e){
-    ana.innerHTML = `<div class="hata">${esc(e.message)}</div>`;
+    ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`;
     return;
   }
   canliTakipBaslat();
@@ -709,16 +684,16 @@ function calisCiz(){
       const yuzde = Math.round(c.kalibrasyon_yuzde || 0);
       const kalan = Math.ceil(c.kalibrasyon_kalan || 0);
       govde = `
-        <div class="canli-kart">
+        <div class="canli-studyo">
           <div class="canli-ust">
-            <div class="canli-yuz-kap">${buddySvg("happy", 118)}</div>
-            <div class="canli-bilgi">
-              <span class="canli-etiket">🎯 ${faz === "baslatiliyor" ? "BAŞLATILIYOR" : "KALİBRASYON"}</span>
-              <h2>${faz === "baslatiliyor" ? "Odak Buddy hazırlanıyor…" : "Ekrana ve klavyeye gözlerinle bakarak tara"}</h2>
-              <p>${esc(c.kamera_uyari || (c.yuz_var === false ? "Yüzün görünmüyor, kameranın karşısına geç." : "Kalibrasyon bitince yüzen yüz penceresi köşeye yerleşip hep en üstte kalacak."))}</p>
+            <div>${buddySvg("happy", 104)}</div>
+            <div style="flex:1;min-width:220px">
+              <div class="studyo-rozet">${faz === "baslatiliyor" ? "Hazırlanıyor" : "30 sn Kalibrasyon"}</div>
+              <h2 style="font-size:22px;margin-bottom:4px">${faz === "baslatiliyor" ? "Odak Buddy açılıyor…" : "Ekrana ve klavyeye gözlerinle bakarak tara"}</h2>
+              <p style="margin:0;color:var(--ikincil);font-size:13.5px">${esc(c.kamera_uyari || (c.yuz_var === false ? "Yüzün görünmüyor, kameranın karşısına geç." : "Bitince yuvarlak yüzen yüz köşeye yerleşecek."))}</p>
               <div class="kal-cubuk"><div style="width:${yuzde}%"></div></div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ikincil);font-weight:600">
-                <span>%${yuzde} tamamlandı · ${c.kalibrasyon_ornek || 0} örnek</span>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ikincil);font-weight:600">
+                <span>%${yuzde} · ${c.kalibrasyon_ornek || 0} örnek</span>
                 <span>${kalan} sn kaldı</span>
               </div>
             </div>
@@ -729,41 +704,45 @@ function calisCiz(){
         </div>`;
     } else {
       const blokHtml = (c.son_bloklar || []).map(no => `<i style="background:${(DURUM[no]||DURUM[1]).renk}"></i>`).join("");
-      const hedefYazi = c.hedef_dk > 0 ? `Hedef: ${c.hedef_dk} dk` : "Serbest mod";
+      const hedefYazi = c.hedef_dk > 0 ? `Hedef ${c.hedef_dk} dk` : "Serbest";
       govde = `
-        <div class="canli-kart durum-${yuzTur}">
+        <div class="canli-studyo durum-${yuzTur}">
           <div class="canli-ust">
-            <div class="canli-yuz-kap">${buddySvg(yuzTur, 126)}</div>
-            <div class="canli-bilgi">
-              <span class="canli-etiket">● CANLI OTURUM · ${hedefYazi}</span>
-              <h2>${esc(c.mesaj || "Odak takibi sürüyor")}</h2>
-              <p>Yüzen yüz penceresi ${c.ustte_tut ? "<b>her zaman en üstte</b> — şimdi başka bir uygulama açıp rahatça çalışabilirsin!" : "normal modda açık."}</p>
+            <div>${buddySvg(yuzTur, 108)}</div>
+            <div style="flex:1;min-width:200px">
+              <div class="studyo-rozet">● Canlı Seans · ${hedefYazi}</div>
+              <h2 style="font-size:22px;margin-bottom:4px">${esc(c.mesaj || "Odak takibi sürüyor")}</h2>
+              <p style="margin:0;color:var(--ikincil);font-size:13.5px">${c.ustte_tut ? "Yuvarlak Buddy her zaman en üstte — başka uygulama açıp çalışabilirsin." : "Yüzen Buddy açık."}</p>
+            </div>
+            <div style="text-align:right">
+              <div class="kronometre-buyuk">${kronometre(c.gecen_sn)}</div>
+              <small style="color:var(--ikincil);font-weight:600">Odak %${c.odak_yuzde ?? 100}</small>
             </div>
           </div>
 
-          <div class="gostergeler" style="margin-top:20px">
-            <div class="gosterge"><small>Geçen süre</small><b>${kronometre(c.gecen_sn)}</b><em>${hedefYazi}</em></div>
-            <div class="gosterge"><small>Anlık odak</small><b>%${c.odak_yuzde ?? 100}</b><em>${sure(c.odak_sn,true)} odaklı</em></div>
-            <div class="gosterge"><small>Kesintisiz seri</small><b>${sure(c.seri_sn,true)}</b><em>en uzun ${sure(c.en_uzun_seri_sn,true)}</em></div>
-            <div class="gosterge"><small>Dikkat & Telefon</small><b>${c.telefon || 0} / ${c.daginik || 0}</b><em>telefon · dağılma</em></div>
+          <div class="gostergeler" style="margin-top:18px">
+            <div class="gosterge"><small>Odaklı süre</small><b>${sure(c.odak_sn,true)}</b><em>anlık %${c.odak_yuzde ?? 100}</em></div>
+            <div class="gosterge"><small>Kesintisiz seri</small><b>${sure(c.seri_sn,true)}</b><em>rekor ${sure(c.en_uzun_seri_sn,true)}</em></div>
+            <div class="gosterge"><small>Telefon</small><b>${c.telefon || 0}</b><em>kez algılandı</em></div>
+            <div class="gosterge"><small>Dikkat dağılması</small><b>${c.daginik || 0}</b><em>kez</em></div>
           </div>
 
-          ${blokHtml ? `<div style="margin-top:18px"><small style="color:var(--ikincil);font-weight:700">SON DAKİKALARIN CANLI AKIŞI</small><div class="canli-serit">${blokHtml}</div></div>` : ""}
+          ${blokHtml ? `<div style="margin-top:14px"><small style="color:var(--ikincil);font-weight:600;font-size:11.5px">CANLI AKIŞ</small><div class="canli-serit">${blokHtml}</div></div>` : ""}
 
           <div class="canli-kontroller">
-            <button class="dugme kirmizi" id="btnCanliBitir">${ikon.durdur} Çalışmayı Bitir & Raporu Çıkar</button>
-            <button class="dugme ikincil ${c.ustte_tut?'aktif-chip':''}" id="btnUstte">📌 En Üstte: ${c.ustte_tut?'Açık':'Kapalı'}</button>
-            <button class="dugme ikincil ${c.kamera_goster?'aktif-chip':''}" id="btnKamera">📷 Kamera Önizleme</button>
-            <button class="dugme ikincil" id="btnBoyut">⤢ Boyut: ${c.boyut === 'orta' ? 'Orta' : 'Mini'}</button>
-            <button class="dugme ikincil" id="btnKalibre">🎯 Yeniden Kalibre Et</button>
+            <button class="dugme kirmizi" id="btnCanliBitir">${ikon.durdur} Çalışmayı Bitir</button>
+            <button class="dugme ikincil ${c.ustte_tut?'aktif-chip':''}" id="btnUstte">Üstte Tut: ${c.ustte_tut?'Açık':'Kapalı'}</button>
+            <button class="dugme ikincil ${c.kamera_goster?'aktif-chip':''}" id="btnKamera">Kamera</button>
+            <button class="dugme ikincil" id="btnBoyut">${c.boyut === 'orta' ? 'Orta' : 'Mini'}</button>
+            <button class="dugme ikincil" id="btnKalibre">Kalibre Et</button>
           </div>
         </div>`;
     }
 
-    ana.innerHTML = `<div class="yigin">${govde}</div>`;
+    ana.innerHTML = `<div class="sayfa-ic">${govde}</div>`;
     const btnB = document.getElementById("btnCanliBitir");
     if (btnB) btnB.onclick = async () => {
-      btnB.disabled = true; btnB.textContent = "Oturum kaydediliyor…";
+      btnB.disabled = true; btnB.textContent = "Kaydediliyor…";
       try { await gonder("/api/canli/bitir"); } catch(e){ alert(e.message); }
     };
     const btnU = document.getElementById("btnUstte");
@@ -777,106 +756,105 @@ function calisCiz(){
     return;
   }
 
-  /* Bosta durum: Motive edici hero + ayarlar + bugun ozeti */
-  const hedefSecenek = [[0,"Serbest"],[25,"25 dk Pomodoro"],[45,"45 dk Derin"],[60,"60 dk Maraton"]];
+  /* Bosta durum: Sicak Apple-minimalist odak studyosu */
+  const hedefSecenek = [[0,"Serbest"],[25,"25 dk"],[45,"45 dk"],[60,"60 dk"]];
   const koseSecenek = [["sag_alt","Sağ Alt"],["sag_ust","Sağ Üst"],["sol_alt","Sol Alt"],["sol_ust","Sol Üst"]];
-  const boyutSecenek = [["mini","Mini (kompakt)"],["orta","Orta"]];
+  const boyutSecenek = [["mini","Mini"],["orta","Orta"]];
+  const koseAd = {sag_alt:"Sağ Alt", sag_ust:"Sağ Üst", sol_alt:"Sol Alt", sol_ust:"Sol Üst"}[ayarlar.kose] || "Sağ Alt";
 
-  ana.innerHTML = `<div class="yigin">
-    <section class="hero">
+  ana.innerHTML = `<div class="sayfa-ic">
+    <section class="studyo">
       <div>
-        <div class="hero-rozet">✨ Odak Buddy · Canlı Çalışma Arkadaşın</div>
+        <div class="studyo-rozet">✨ Kişisel Odak Seansı</div>
         <h1>${esc(selamlama())}</h1>
-        <p>Başlat'a bastığında 30 saniyelik kalibrasyondan sonra yüz ifadesi <b>mini yüzen pencereye</b> geçer ve Chrome, Word veya PDF açsan bile her zaman en üstte kalır. Bitirdiğinde raporun anında hazır olur.</p>
-        <div class="hero-eylem">
-          <button class="dugme buyuk" id="btnBaslat">${ikon.oynat} Odak Buddy ile Çalışmaya Başla</button>
-          <button class="dugme seffaf" onclick="location.hash='oturumlar'">📄 Raporlarım</button>
-          <button class="dugme seffaf" onclick="location.hash='plan'">📅 Koçun Ders Programı</button>
+        <p class="studyo-soz">${esc(gununSozu())}</p>
+
+        <div class="segment-satir">
+          <div class="segment" role="group" aria-label="Çalışma süresi">
+            ${hedefSecenek.map(([dk,ad])=>`<button class="${ayarlar.hedef_dk===dk?'secili':''}" data-hedef="${dk}">${ad}</button>`).join("")}
+          </div>
         </div>
-      </div>
-      <div class="hero-maskot">${buddySvg("happy", 148)}</div>
-    </section>
 
-    ${c.hata ? `<div class="hata">${esc(c.hata)}</div>` : ""}
+        <div class="eylem-satir">
+          <button class="dugme ana" id="btnBaslat">${ikon.oynat} Çalışmaya Başla</button>
+          <button class="dugme ikincil" id="btnAyar">${ikon.ayar} Yüzen Yüz · ${koseAd}</button>
+        </div>
 
-    <div class="basla-izgara">
-      <div class="kart">
-        <h2>Çalışma & Yüzen Yüz Ayarları</h2>
-        <p class="aciklama">Seansını nasıl rahat çalışıyorsan ona göre ayarla.</p>
-
-        <div class="ayar-grup">
-          <div class="anahtar-kutu">
-            <div>
-              <b>📌 Yüz ifadesi her zaman en üstte kalsın</b>
-              <small>Başka uygulamalar (tarayıcı, Word, PDF, ders videosu) açsan bile Odak Buddy köşede görünür kalır.</small>
-            </div>
+        <div class="ayar-cekmecesi ${ayarAcik?'':'gizli'}" id="ayarCekmece">
+          <div class="switch-satir">
             <label class="switch">
               <input type="checkbox" id="chkUstte" ${ayarlar.ustte_tut?"checked":""}>
               <span></span>
             </label>
+            <div><b>Her zaman en üstte</b><small>Diğer uygulamaların üstünde kalır</small></div>
           </div>
-        </div>
-
-        <div class="ayar-grup">
-          <span class="ayar-baslik">Çalışma Hedefi</span>
-          <div class="hap-satir">${hedefSecenek.map(([dk,ad])=>`<button class="hap ${ayarlar.hedef_dk===dk?'secili':''}" data-hedef="${dk}">${ad}</button>`).join("")}</div>
-        </div>
-
-        <div class="ayar-grup">
-          <span class="ayar-baslik">Yüzen Pencere Köşesi</span>
-          <div class="hap-satir">${koseSecenek.map(([k,ad])=>`<button class="hap ${ayarlar.kose===k?'secili':''}" data-kose="${k}">${ad}</button>`).join("")}</div>
-        </div>
-
-        <div class="ayar-grup">
-          <span class="ayar-baslik">Yüzen Pencere Boyutu</span>
-          <div class="hap-satir">${boyutSecenek.map(([k,ad])=>`<button class="hap ${ayarlar.boyut===k?'secili':''}" data-boyut="${k}">${ad}</button>`).join("")}</div>
+          <div>
+            <span class="ayar-etiket">Köşe</span>
+            <div class="segment">${koseSecenek.map(([k,ad])=>`<button class="${ayarlar.kose===k?'secili':''}" data-kose="${k}">${ad}</button>`).join("")}</div>
+          </div>
+          <div>
+            <span class="ayar-etiket">Boyut</span>
+            <div class="segment">${boyutSecenek.map(([k,ad])=>`<button class="${ayarlar.boyut===k?'secili':''}" data-boyut="${k}">${ad}</button>`).join("")}</div>
+          </div>
         </div>
       </div>
 
-      <div class="yigin">
-        <div class="kart">
-          <h2>📅 Koçun Ders Programı</h2>
-          <p class="aciklama">Koç, son 7 günün çalışmalarına bakıp en verimli saatlerine göre gelecek haftanın çalışma programını yazar.</p>
-          <button class="dugme yesil" style="width:100%" onclick="location.hash='plan'">Ders programımı aç</button>
-        </div>
+      <div class="maskot-alan">
+        <div class="maskot-halka">${buddySvg("happy", 122)}</div>
+        <div class="mini-balon">Yanındayım, hadi başlayalım!</div>
+      </div>
+    </section>
 
-        <div class="kart">
-          <h2>Bugünkü İlerlemen</h2>
-          <p class="aciklama">${b.oturum ? "Harika gidiyorsun! Bugün kaydettiğin gerçek oturumların özeti:" : "Bugün henüz oturum kaydetmedin — ilk adım en önemlisi!"}</p>
-          <div class="gostergeler" style="grid-template-columns:1fr 1fr">
-            <div class="gosterge"><small>Bugün odak</small><b>${sure(b.odak_sn,true)}</b><em>toplam ${sure(b.toplam_sn,true)}</em></div>
-            <div class="gosterge"><small>Odak oranı</small><b>%${b.odak_yuzde}</b><em>${b.oturum} oturum</em></div>
+    ${c.hata ? `<div class="hata">${esc(c.hata)}</div>` : ""}
+
+    <div class="uclu-kart">
+      <div class="ozet-kutu">
+        <div class="ozet-ust"><span>Bugünkü Odak</span><span>${b.oturum} seans</span></div>
+        <div class="ozet-orta">
+          ${halka(b.odak_yuzde, 54)}
+          <div>
+            <div class="ozet-deger">${sure(b.odak_sn,true)}</div>
+            <div class="ozet-alt">${b.oturum ? "Harika tempo, devam!" : "İlk seansını başlat"}</div>
           </div>
         </div>
+      </div>
 
-        <div class="kart">
-          <h2>Son Oturumun</h2>
-          ${son ? `
-            <p class="aciklama">${esc(gunAdi(son.tarih_iso))} · ${esc(son.baslangic.split(" ")[1])}–${esc(son.bitis)}</p>
-            <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
-              ${halka(son.odak_yuzde, 64)}
-              <div>
-                <b style="font-size:16px;display:block">${sure(son.toplam_sn,true)} çalışma</b>
-                <span style="color:var(--ikincil);font-size:13.5px">${son.telefon ? `Telefona ${son.telefon} kez daldın` : "Telefonsuz tertemiz oturum!"}</span>
-              </div>
+      <div class="ozet-kutu">
+        <div class="ozet-ust"><span>Son Çalışman</span><span>${son ? esc(son.baslangic.split(" ")[1]) : "—"}</span></div>
+        ${son ? `
+          <div class="ozet-orta">
+            ${halka(son.odak_yuzde, 54)}
+            <div>
+              <div class="ozet-deger">${sure(son.toplam_sn,true)}</div>
+              <div class="ozet-alt">${son.telefon ? `${son.telefon} kez telefon` : "Telefonsuz seans"}</div>
             </div>
-            <button class="dugme ikincil" style="width:100%" onclick="location.hash='oturum=${esc(son.id)}'">📄 Bu çalışmanın raporunu aç</button>
-          ` : `
-            <p class="aciklama">Henüz kayıtlı oturum yok. Çalışmaya başlayabilir ya da örnek verilerle raporu inceleyebilirsin.</p>
-            <button class="dugme ikincil" style="width:100%" data-ornek="olustur">✨ Örnek Veri ile İncele</button>
-          `}
+          </div>
+          <button class="link-btn" onclick="location.hash='oturum=${esc(son.id)}'">Raporu incele →</button>
+        ` : `
+          <div class="ozet-alt">Henüz kayıt yok. İlk seansını yaptığında özetin burada görünecek.</div>
+          <button class="link-btn" data-ornek="olustur">Örnek veriyle gör →</button>
+        `}
+      </div>
+
+      <div class="ozet-kutu">
+        <div class="ozet-ust"><span>Haftalık Ritim</span><span>Odak Koçu</span></div>
+        <div>
+          <div class="ozet-deger" style="font-size:18px;margin-bottom:4px">Kişisel Çalışma Planı</div>
+          <div class="ozet-alt">En verimli saatlerini keşfet, haftanı ona göre planla.</div>
         </div>
+        <button class="link-btn" onclick="location.hash='plan'">Planı aç →</button>
       </div>
     </div>
   </div>`;
 
+  document.getElementById("btnAyar").onclick = () => { ayarAcik = !ayarAcik; calisCiz(); };
   document.getElementById("chkUstte").onchange = e => { ayarlar.ustte_tut = e.target.checked; ayarlariKaydet(); };
   document.querySelectorAll("[data-hedef]").forEach(el => el.onclick = () => { ayarlar.hedef_dk = Number(el.dataset.hedef); ayarlariKaydet(); calisCiz(); });
   document.querySelectorAll("[data-kose]").forEach(el => el.onclick = () => { ayarlar.kose = el.dataset.kose; ayarlariKaydet(); calisCiz(); });
   document.querySelectorAll("[data-boyut]").forEach(el => el.onclick = () => { ayarlar.boyut = el.dataset.boyut; ayarlariKaydet(); calisCiz(); });
   document.getElementById("btnBaslat").onclick = async () => {
     const btn = document.getElementById("btnBaslat");
-    btn.disabled = true; btn.textContent = "Kamera başlatılıyor…";
+    btn.disabled = true; btn.textContent = "Kamera açılıyor…";
     try {
       canliBilgisi = await gonder("/api/canli/baslat", ayarlar);
       oncekiCanliAktif = true;
@@ -902,11 +880,7 @@ function canliTakipBaslat(){
 
       if (bitti){
         await durumYenile();
-        // Calisma bitti: dogrudan o calismanin raporuna git (rapor orada kendiliginden hazirlanir).
-        if (aktifSayfa() === "calis"){
-          if (yeni.son_oturum_id) location.hash = "oturum=" + yeni.son_oturum_id;
-          else calisSayfasi();
-        }
+        if (aktifSayfa() === "calis") calisSayfasi();
         return;
       }
       if (yeni.aktif && aktifSayfa() === "calis"){
@@ -916,59 +890,42 @@ function canliTakipBaslat(){
   }, 850);
 }
 
-/* ---------- 2. RAPORLARIM ---------- */
-/* Okuma sirasi her zaman ayni: (1) Ozet  (2) Kocun yorumu  (3) Calismanin akisi (grafikler). */
-const ikonDosya = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
-
-function bolum(no, ad){ return `<div class="bolum"><span>${no}</span>${esc(ad)}</div>`; }
-
-function gunBasligi(iso){
-  const g = new Date(iso); g.setHours(0,0,0,0);
-  const b = new Date(); b.setHours(0,0,0,0);
-  const fark = Math.round((b - g) / 86400000);
-  if (fark === 0) return "Bugün";
-  if (fark === 1) return "Dün";
-  return g.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
-}
-
+/* ---------- 2. RAPORLAR ---------- */
 function bosDurum(){
   return `<div class="kart bos-durum">
-    ${buddySvg("happy", 96)}
-    <h2>Henüz rapor yok</h2>
-    <p>Rapor, her çalışmanın sonunda kendiliğinden hazırlanır. <b>Çalışmaya Başla</b> sekmesinden bir çalışma yap ya da hemen görmek için örnek veriyle dene.</p>
+    ${buddySvg("happy", 84)}
+    <h2>Henüz çalışma kaydı yok</h2>
+    <p>Odaklan sekmesinden ilk seansını başlatabilir ya da hemen görmek için örnek veri ekleyebilirsin.</p>
     <div class="dugmeler">
-      <button class="dugme yesil" onclick="location.hash='calis'">▶ Çalışmaya Başla</button>
-      <button class="dugme ikincil" data-ornek="olustur">Örnek veriyle dene</button>
+      <button class="dugme ana" onclick="location.hash='calis'">${ikon.oynat} Çalışmaya Başla</button>
+      <button class="dugme ikincil" data-ornek="olustur">Örnek veri ekle</button>
     </div></div>`;
 }
 
-async function oturumlarSayfasi(istenen){
-  try { oturumListesi = await al("/api/oturumlar"); } catch(e){ ana.innerHTML = `<div class="hata">${esc(e.message)}</div>`; return; }
-  const ust = `<div class="ust"><div><h1>Raporlarım</h1>
-      <p>Soldan bir çalışma seç; raporu sağda açılır. Raporu yoksa koç onu kendisi hazırlar.</p></div>
-    <button class="dugme yesil no-print" onclick="location.hash='calis'">${ikon.oynat} Yeni Çalışma</button></div>`;
-  if (!oturumListesi.length){ ana.innerHTML = ust + bosDurum(); return; }
-  const ornekVar = oturumListesi.some(o => o.ornek);
-  if (!ornekVar) oturumFiltre = "hepsi";
+async function oturumlarSayfasi(istenen, otomatikRapor){
+  try { oturumListesi = await al("/api/oturumlar"); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+  const ust = `<div class="ust"><div><h1>Raporlar</h1><p>Geçmiş seanslarının odak akışı ve kişisel koç değerlendirmeleri.</p></div>
+    <button class="dugme ana no-print" onclick="location.hash='calis'">${ikon.oynat} Yeni Seans</button></div>`;
+  if (!oturumListesi.length){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
   seciliId = (istenen && oturumListesi.some(o=>o.id===istenen)) ? istenen
            : (oturumListesi.some(o=>o.id===seciliId) ? seciliId : oturumListesi[0].id);
-  ana.innerHTML = ust + `<div class="izgara">
-    <div class="no-print">
-      ${ornekVar ? `<div class="filtreler">
+  ana.innerHTML = `<div class="sayfa-ic">${ust}<div class="izgara">
+    <div>
+      <div class="filtreler no-print">
         <button data-filtre="hepsi" class="${oturumFiltre==='hepsi'?'aktif':''}">Tümü</button>
-        <button data-filtre="gercek" class="${oturumFiltre==='gercek'?'aktif':''}">Benimkiler</button>
+        <button data-filtre="gercek" class="${oturumFiltre==='gercek'?'aktif':''}">Gerçek</button>
         <button data-filtre="ornek" class="${oturumFiltre==='ornek'?'aktif':''}">Örnek</button>
-      </div>` : ""}
+      </div>
       <div class="liste" id="liste"></div>
     </div>
-    <div id="detay" class="yigin"></div></div>`;
+    <div id="detay" class="yigin"></div></div></div>`;
   document.querySelectorAll("[data-filtre]").forEach(b => b.onclick = () => {
     oturumFiltre = b.dataset.filtre;
     document.querySelectorAll("[data-filtre]").forEach(x => x.classList.toggle("aktif", x === b));
     listeCiz();
   });
   listeCiz();
-  await detayCiz(seciliId);
+  await detayCiz(seciliId, otomatikRapor);
 }
 
 function listeCiz(){
@@ -978,101 +935,73 @@ function listeCiz(){
   const el = document.getElementById("liste");
   if (!el) return;
   if (!filtreli.length){
-    el.innerHTML = '<div class="kart" style="text-align:center;color:var(--ikincil)">Bu filtrede çalışma yok.</div>';
+    el.innerHTML = '<div class="kart" style="text-align:center;color:var(--ikincil)">Bu filtrede kayıt yok.</div>';
     return;
   }
-  let html = "", oncekiGun = "";
-  filtreli.forEach(o => {
-    const gun = gunBasligi(o.tarih_iso);
-    if (gun !== oncekiGun){ html += `<div class="gun-baslik">${esc(gun)}</div>`; oncekiGun = gun; }
-    html += `<button class="oturum ${o.id===seciliId?'secili':''}" data-oturum="${esc(o.id)}">
+  el.innerHTML = filtreli.map(o => `
+    <button class="oturum ${o.id===seciliId?'secili':''}" data-oturum="${esc(o.id)}">
       ${halka(o.odak_yuzde, 46)}
-      <div class="bilgi"><b>${esc(o.baslangic.split(" ")[1])}–${esc(o.bitis)}</b>
-        <small>${sure(o.toplam_sn,true)} çalışma${o.ornek ? " · örnek" : ""}</small></div>
-      <span class="rapor-isaret ${o.rapor_var?'var':''}">${o.rapor_var ? "✓ Rapor" : "Rapor yok"}</span>
-    </button>`;
-  });
-  el.innerHTML = html;
+      <div class="bilgi"><b>${esc(gunAdi(o.tarih_iso))}</b>
+        <small>${esc(o.baslangic.split(" ")[1])}–${esc(o.bitis)} · ${sure(o.toplam_sn,true)}</small>
+        <div class="etiketler">${o.ornek?'<span class="etiket ornek">Örnek</span>':''}
+          ${o.telefon?`<span class="etiket tel">Telefon ${o.telefon}</span>`:''}
+          ${o.rapor_var?'<span class="etiket hazir">Rapor hazır</span>':''}</div></div>
+    </button>`).join("");
   document.querySelectorAll("[data-oturum]").forEach(b => b.onclick = () => {
+    if (uretimSuruyor) return alert("Rapor hazırlanıyor, bitince geçebilirsin.");
     history.replaceState(null, "", "#oturum=" + b.dataset.oturum);
-    seciliId = b.dataset.oturum; listeCiz(); detayCiz(seciliId);
-    if (innerWidth <= 1180) document.getElementById("detay").scrollIntoView({behavior:"smooth"});
+    seciliId = b.dataset.oturum; listeCiz(); detayCiz(seciliId, false);
   });
 }
 
-async function detayCiz(id){
+async function detayCiz(id, otomatikRapor){
   const yer = document.getElementById("detay");
   if (!yer) return;
-  yer.innerHTML = '<div class="yukleniyor">Rapor açılıyor…</div>';
+  yer.innerHTML = '<div class="yukleniyor">Açılıyor…</div>';
   let v; try { v = await al("/api/oturum?id=" + encodeURIComponent(id)); } catch(e){ yer.innerHTML = `<div class="hata">${esc(e.message)}</div>`; return; }
-  if (seciliId !== id) return;
   const o = v.ozet, liste = oturumListesi.find(x=>x.id===id);
   const toplam = o.toplam_sn || 1;
-  const parca = v.zaman_cizgisi.map(b => `<rect x="${b.bas_sn/toplam*1000}" y="0" width="${Math.max(b.sure_sn/toplam*1000, .6)}" height="46"
+  const parca = v.zaman_cizgisi.map(b => `<rect x="${b.bas_sn/toplam*1000}" y="0" width="${Math.max(b.sure_sn/toplam*1000, .6)}" height="38"
       fill="${DURUM[b.no].renk}" data-ipucu="${esc(`${b.saat.slice(0,5)} · ${DURUM[b.no].ad} · ${sure(b.sure_sn)}`)}"/>`).join("");
   const gosterim = [1,2,3,4].map(n => `<span><i style="background:${DURUM[n].renk}"></i>${DURUM[n].ad} <em>${sure(o.sure_sn[n]||0,true)}</em></span>`).join("");
   const dilimler = o.dilimler.map(d => ({etiket:d.baslangic, deger:d.odak_yuzde, renk:"#10B981"}));
   const ortaSaat = new Date(new Date(liste.tarih_iso).getTime() + toplam*500).toTimeString().slice(0,5);
-  const cumle = o.masada_sn
-    ? `${sure(o.toplam_sn,true)} çalıştın. Masadayken odak oranın %${o.odak_yuzde_masadayken}.`
-    : `${sure(o.toplam_sn,true)} kayıt var ama kamera seni masada görmedi.`;
 
   yer.innerHTML = `
-    <div class="detay-baslik"><div><small>${esc(gunBasligi(liste.tarih_iso))} · ${esc(o.baslangic.split(" ")[1])}–${esc(o.bitis)}</small>
-      <h2>Çalışma raporu</h2></div>${o.ornek_veri?'<span class="etiket ornek">Örnek veri</span>':''}</div>
-
-    ${bolum(1, "Özet")}
-    <div class="kart ozet-kart">
-      ${halka(o.odak_yuzde_masadayken, 96)}
-      <div class="yazi"><p class="ozet-cumle">${esc(cumle)}</p>
-        <div class="olgular">
-          <div><small>Odaklı süre</small><b>${sure(o.sure_sn[1]||0,true)}</b></div>
-          <div><small>En uzun kesintisiz odak</small><b>${sure(o.en_uzun_odak_sn,true)}</b></div>
-          <div><small>Telefona dalma</small><b>${o.telefon_sayisi} kez</b></div>
-          <div><small>Dikkat dağılması</small><b>${o.dikkat_dagilma_sayisi} kez</b></div>
-        </div></div>
+    <div class="oturum-baslik"><h2>${esc(gunAdi(liste.tarih_iso))}, ${esc(o.baslangic.split(" ")[1])}–${esc(o.bitis)}</h2>
+      ${o.ornek_veri?'<span class="etiket ornek">Örnek</span>':''}</div>
+    <div class="gostergeler">
+      <div class="gosterge"><small>Toplam süre</small><b>${sure(o.toplam_sn,true)}</b><em>masada ${sure(o.masada_sn,true)}</em></div>
+      <div class="gosterge"><small>Odak oranı</small><b>%${o.odak_yuzde_masadayken}</b><em>${sure(o.sure_sn[1],true)} odaklı</em></div>
+      <div class="gosterge"><small>En uzun seri</small><b>${sure(o.en_uzun_odak_sn,true)}</b><em>${o.en_uzun_odak_baslangic?o.en_uzun_odak_baslangic+" başladı":"—"}</em></div>
+      <div class="gosterge"><small>Telefon</small><b>${o.telefon_sayisi}</b><em>${o.telefon_sayisi?sure(o.telefon_toplam_sn,true):"görülmedi"}</em></div>
     </div>
-
-    ${bolum(2, "Koçun yorumu")}
-    <div id="raporAlani"></div>
-
-    ${bolum(3, "Çalışmanın akışı")}
-    <div class="kart"><h2>Dakika dakika ne oldu?</h2><p class="aciklama">Her renk bir durumu gösterir. Üzerine gelince saat ve süre görünür.</p>
-      <div><svg class="cizgi" viewBox="0 0 1000 46" preserveAspectRatio="none" role="img"
-        aria-label="Oturum boyunca durumlar">${parca}</svg></div>
+    <div class="kart"><h2>Oturum Akışı</h2><p class="aciklama">Üzerine gelerek dakika bazlı detayları gör.</p>
+      <svg class="cizgi" viewBox="0 0 1000 38" preserveAspectRatio="none">${parca}</svg>
       <div class="eksen"><span>${esc(o.baslangic.split(" ")[1])}</span><span>${ortaSaat}</span><span>${esc(o.bitis)}</span></div>
       <div class="gosterim">${gosterim}</div></div>
-    ${dilimler.length > 1 ? `<div class="kart"><h2>10 Dakikalık Dilimlerde Odak</h2>
-      <p class="aciklama">Masadayken odaklı geçen sürenin yüzdesi. Sona doğru düşüş yorgunluğa işaret eder.</p>
-      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}`;
-
-  if (v.rapor) raporCiz(v.rapor);
-  else if (!uretimSuruyor) raporUret(id);          // rapor yoksa butona basmadan kendisi hazirlar
-  else raporCagrisi(id, "Koç şu an başka bir raporu yazıyor. O bitince bunu da hazırlayabilirsin.");
+    ${dilimler.length > 1 ? `<div class="kart"><h2>10 Dakikalık Dilimler</h2>
+      <p class="aciklama">Oturum boyunca odak enerjinin değişimi.</p>
+      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}
+    <div id="raporAlani"></div>`;
+  if (v.rapor) raporCiz(v.rapor); else raporCagrisi(id);
+  if (otomatikRapor && !v.rapor) raporUret(id);
 }
 
-function aiUyarisi(){
-  const d = durumBilgisi; if (!d || (d.ollama && !d.eksik_model.length)) return "";
-  return `<div class="uyari">${ikon.uyari}<span>${!d.ollama ? "Yerel yapay zeka (Ollama) kapalı. Başlat menüsünden <b>Ollama</b>'yı açarsan ipuçları da yazılır; kapalıyken rapor yine sayılar ve kaynaklarla çıkar."
-    : "Yapay zeka modeli eksik: <b>7_KOC_KURULUM.bat</b> ile indir."}</span></div>`;
-}
-
-function raporCagrisi(id, mesaj){
-  const yer = document.getElementById("raporAlani"); if (!yer) return;
-  yer.innerHTML = `<div class="kart bekle-kart">
-    <div><h2>Bu çalışmanın raporu henüz yok</h2><p>${esc(mesaj || "Butona bas, koç raporu hazırlasın.")}</p></div>
-    <button class="dugme" id="raporDugme">${ikon.yildiz} Raporu Hazırla</button></div>${aiUyarisi()}`;
+function raporCagrisi(id){
+  document.getElementById("raporAlani").innerHTML = `<div class="cta">
+    <div class="yazi"><h2>Odak Koçu Raporu</h2><p>Sayısal analiz ve kaynaklara dayanan kişisel çalışma önerileri.</p></div>
+    <button class="dugme ana" id="raporDugme">${ikon.yildiz} Raporu Oluştur</button></div>`;
   document.getElementById("raporDugme").onclick = () => raporUret(id);
 }
 
 function ilerlemeGoster(yer, baslik, adimlar){
   yer.innerHTML = `<div class="ilerleme"><h2>${esc(baslik)}</h2>
     <ul class="adimlar">${adimlar.map((a,i)=>`<li data-adim="${i}"><span class="adim-ikon"></span>${esc(a)}</li>`).join("")}</ul>
-    <div class="cubuk-ilerleme"><div class="ilerleme-dolgu"></div></div>
-    <div class="sure-yazi"><span class="gecen-sure">0 sn</span><span>önbellekteyse anında, ilk kez ise ~1 dk · bu sekmeyi kapatma</span></div></div>`;
+    <div class="cubuk-ilerleme"><div id="ilerlemeCubuk"></div></div>
+    <div class="sure-yazi"><span id="gecenSure">0 sn</span><span>hazırlanıyor…</span></div></div>`;
   const bas = Date.now(), lis = [...yer.querySelectorAll("[data-adim]")];
-  const cb = yer.querySelector(".ilerleme-dolgu"), gs = yer.querySelector(".gecen-sure");
-  const esikler = [0, 1.2, 4];
+  const esikler = [0, 0.8, 2.5];
   const zaman = setInterval(() => {
     const sn = (Date.now() - bas) / 1000;
     lis.forEach((li,i) => {
@@ -1080,8 +1009,10 @@ function ilerlemeGoster(yer, baslik, adimlar){
       li.className = sn >= (esikler[i+1] ?? Infinity) ? "oldu" : suruyor ? "suruyor" : "";
       li.querySelector(".adim-ikon").innerHTML = li.className === "oldu" ? ikon.tik : "";
     });
-    cb.style.width = Math.min(95, 100 * (1 - Math.exp(-sn / (TAHMINI_SN/2.2)))) + "%";
-    gs.textContent = Math.round(sn) + " sn";
+    const cb = document.getElementById("ilerlemeCubuk");
+    const gs = document.getElementById("gecenSure");
+    if (cb) cb.style.width = Math.min(95, 100 * (1 - Math.exp(-sn / (TAHMINI_SN/2.2)))) + "%";
+    if (gs) gs.textContent = Math.round(sn) + " sn";
   }, 250);
   return () => clearInterval(zaman);
 }
@@ -1089,65 +1020,33 @@ function ilerlemeGoster(yer, baslik, adimlar){
 async function raporUret(id){
   if (uretimSuruyor) return; uretimSuruyor = true;
   const yer = document.getElementById("raporAlani");
-  const dur = ilerlemeGoster(yer, "Koç raporunu yazıyor…", [
-    "Çalışmanın sayıları hesaplanıyor",
+  const dur = ilerlemeGoster(yer, "Rapor hazırlanıyor", [
+    "Oturum istatistikleri hesaplanıyor",
     "Kaynak notlarda ilgili parçalar aranıyor (RAG)",
-    "Yerel yapay zeka ipuçlarını yazıyor"
+    "Kişisel ipuçları derleniyor"
   ]);
   try {
     const v = await gonder("/api/rapor?id=" + encodeURIComponent(id));
-    dur();
+    dur(); if (seciliId === id) raporCiz(v);
     const o = oturumListesi.find(x=>x.id===id); if (o){ o.rapor_var = true; listeCiz(); }
-    if (seciliId === id) raporCiz(v);
-  } catch(e){
-    dur();
-    if (seciliId === id) raporCagrisi(id, "Rapor hazırlanamadı: " + e.message);
-  }
-  finally { uretimSuruyor = false; }
+  } catch(e){ dur(); raporCagrisi(id); yer.insertAdjacentHTML("beforeend", `<div class="hata">${esc(e.message)}</div>`); }
+  finally { uretimSuruyor = false; history.replaceState(null, "", "#oturum=" + id); }
 }
 
-/* Kocun karti: rapor ve haftalik plan ayni gorunumu kullanir. */
-function kaynakListesi(v){
-  const kullanilan = new Set(v.ipuclari.map(p => p.kaynak).filter(Boolean));
-  const secili = v.kaynaklar.filter(k => !kullanilan.size || kullanilan.has(k.no));
-  const goruldu = new Set();
-  return secili.filter(k => { const a = k.baslik + "|" + k.kaynak; if (goruldu.has(a)) return false; goruldu.add(a); return true; });
-}
-function kocKarti(v, {ipucuBaslik, dosyaYazisi, ekUst="", ekAlt=""}){
+function ipucuBolumu(v, donem){
   const kaynak = no => v.kaynaklar.find(k => k.no === no);
   const ipuclari = v.ipuclari.map((p,i) => {
     const k = p.kaynak && kaynak(p.kaynak);
-    return `<li class="ipucu"><span class="sira">${i+1}</span><div><p>${esc(p.metin)}</p>
-      ${k?`<span class="kaynak-cip">Kaynak: ${esc(k.baslik)}</span>`:""}
-      ${p.uretildi===false?'<span class="kaynak-cip alinti">kaynaktan aynen alındı</span>':""}</div></li>`;
+    return `<div class="ipucu"><span class="sira">${i+1}</span><div><p>${esc(p.metin)}</p>
+      ${k?`<span class="kaynak-cip">[${k.no}] ${esc(k.baslik)}</span>`:""}
+      ${p.uretildi===false?'<span class="kaynak-cip alinti">kaynaktan</span>':""}</div></div>`;
   }).join("");
-  const kaynaklar = kaynakListesi(v);
-  return `<div class="kart koc-kart">
-    <div class="koc-ust">
-      <div class="koc-kimlik">${buddySvg("happy", 46)}<div><b>Odak Koçu</b><small>${esc(v.tarih)} tarihinde yazdı · internetsiz, bu bilgisayarda</small></div></div>
-      <div class="arac no-print">
-        <button class="dugme ikincil kucuk" id="dosyaAcDugme">${ikonDosya} Dosyayı aç</button>
-        <button class="dugme ikincil kucuk" onclick="print()">${ikon.yazici} Yazdır / PDF</button>
-        <button class="dugme ikincil kucuk" id="yenidenDugme">${ikon.yenile} Yeniden yaz</button>
-      </div>
-    </div>
-    ${ekUst}
-    ${degerlendirmeBolumu(v)}
-    <div>
-      <div class="oneri-ust"><h3>${esc(ipucuBaslik)}</h3>
-        ${v.sorun ? `<span class="odak-cip">${ikon.hedef} Odak noktası: ${esc(v.sorun)}</span>` : ""}</div>
-      ${ipuclari ? `<ol class="ipuclari">${ipuclari}</ol>` : '<p class="aciklama">Bu sefer ipucu yazılamadı.</p>'}
-      ${v.llm_hata ? `<div class="uyari">${ikon.uyari}<span>${esc(v.llm_hata)}</span></div>` : ""}
-    </div>
-    ${kaynaklar.length ? `<details class="kaynak-detay"><summary>Bu öneriler nereden geliyor? (${kaynaklar.length} kaynak)</summary>
-      <p style="margin:8px 0 0">Sayıları Python hesapladı. Öneriler bu kaynaklardan RAG ile seçildi ve yerel yapay zeka sana göre yazdı.</p>
-      <ol>${kaynaklar.map(k=>`<li><b>${esc(k.baslik)}</b> · ${esc(k.bolum)}<br>${esc(k.kaynak)}</li>`).join("")}</ol></details>` : ""}
-    ${ekAlt}
-    <div class="dosya-yeri">📁 Bu rapor bilgisayarında kayıtlı: <code>${esc(dosyaYazisi)}</code></div>
-  </div>`;
-}
-async function dosyaAc(yol){
-  try { await gonder(yol); } catch(e){ alert(e.message); }
+  return `
+    <div class="odak-noktasi">${ikon.hedef}<span>${donem} odak noktası: <b>${esc(v.sorun)}</b></span></div>
+    <div><h3 style="font-size:15.5px;margin-bottom:9px">Koçun İpuçları</h3>
+      ${ipuclari ? `<div class="ipuclari">${ipuclari}</div>` : ""}
+      ${v.llm_hata ? `<div class="uyari">${ikon.uyari}<span>${esc(v.llm_hata)}</span></div>` : ""}</div>
+    <div class="kaynaklar"><b>Kaynaklar</b><ol>${v.kaynaklar.map(k=>`<li><b>${esc(k.baslik)}</b> · ${esc(k.bolum)} — ${esc(k.kaynak)}</li>`).join("")}</ol></div>`;
 }
 function degerlendirmeBolumu(v){
   return `<div class="ikili">
@@ -1157,147 +1056,85 @@ function degerlendirmeBolumu(v){
 function raporCiz(v){
   const yer = document.getElementById("raporAlani");
   if (!yer) return;
-  yer.innerHTML = kocKarti(v, {
-    ipucuBaslik: "Bir dahaki çalışmada dene",
-    dosyaYazisi: `koc\\oturumlar\\${v.oturum}_rapor.md`,
-    ekAlt: `<div class="bekle-kart no-print" style="background:var(--nane-acik);border-radius:14px;padding:14px 16px">
-      <div><b>📅 Haftanın ders programı</b><p>Koç tüm çalışmalarına bakıp gelecek haftanın saat saat programını yazar.</p></div>
-      <button class="dugme yesil kucuk" onclick="location.hash='plan'">Ders programıma git →</button></div>`,
-  });
+  yer.innerHTML = `<div class="kart rapor">
+    <div class="rapor-ust"><div><h2>Odak Koçu Raporu</h2><small>${esc(v.tarih)}</small></div>
+      <div class="no-print" style="display:flex;gap:7px">
+        <button class="dugme ikincil" id="yenidenDugme">${ikon.yenile} Yenile</button>
+        <button class="dugme ikincil" onclick="print()">${ikon.yazici} PDF</button></div></div>
+    ${degerlendirmeBolumu(v)}${ipucuBolumu(v, "Bu oturumun")}</div>`;
   document.getElementById("yenidenDugme").onclick = () => raporUret(v.oturum);
-  document.getElementById("dosyaAcDugme").onclick = () => dosyaAc("/api/dosya_ac?id=" + encodeURIComponent(v.oturum));
 }
 
 /* ---------- 3. HAFTALIK PLAN ---------- */
-/* Sira: (1) Gecen 7 gun  (2) Gelecek haftanin plani + kocun yorumu */
 async function planSayfasi(){
-  ana.innerHTML = '<div class="yukleniyor">Haftalık veriler hesaplanıyor…</div>';
-  let h; try { h = await al("/api/hafta"); } catch(e){ ana.innerHTML = `<div class="hata">${esc(e.message)}</div>`; return; }
-  const ust = `<div class="ust"><div><h1>Koçun Ders Programı</h1><p>Koç son 7 günün çalışmalarına bakar, en verimli saatlerini bulur ve gelecek haftanın çalışma programını yazar.</p></div></div>`;
+  ana.innerHTML = '<div class="yukleniyor">Hesaplanıyor…</div>';
+  let h; try { h = await al("/api/hafta"); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+  const ust = `<div class="ust"><div><h1>Haftalık Plan</h1><p>Son 7 günün verisinden en verimli saatlerine göre çalışma çizelgesi.</p></div></div>`;
   const s = h.sayilar;
-  if (!s){ ana.innerHTML = ust + bosDurum(); return; }
+  if (!s){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
   const enIyi = new Set(s.en_iyi_saatler.map(x=>x[0])), enZayif = s.en_zayif_saat && s.en_zayif_saat[0];
   const saatVeri = Object.entries(s.saatlik).map(([saat,v]) => ({
     etiket:saat.slice(0,2)+":00", deger:v.odak_yuzde, ek:`${v.dakika} dk veri`,
-    renk: enIyi.has(saat) ? "#059669" : saat === enZayif ? "#F59E0B" : "#6EE7B7",
+    renk: enIyi.has(saat) ? "#059669" : saat === enZayif ? "#F59E0B" : "#94E2C1",
     not: enIyi.has(saat) ? "en verimli" : saat === enZayif ? "en zayıf" : "",
   }));
   const p = h.iskelet;
-  ana.innerHTML = ust + `<div class="yigin">
-    ${s.ornek_veri ? `<div class="uyari">${ikon.uyari}<span>Bu hesaplar <b>örnek veriyle</b> yapıldı. Gerçek çalışma kaydettiğinde örnek veri hesaba katılmaz.</span></div>` : ""}
-    ${bolum(1, "Geçen 7 gün")}
+  ana.innerHTML = `<div class="sayfa-ic">${ust}
+    ${s.ornek_veri ? `<div class="uyari">${ikon.uyari}<span>Bu hesaplar <b>örnek veriyle</b> yapıldı. Gerçek seans kaydettiğinde örnekler hesaba katılmaz.</span></div>` : ""}
     <div class="gostergeler">
-      <div class="gosterge"><small>Çalışma</small><b>${s.oturum}</b><em>${s.gun_sayisi} farklı gün</em></div>
-      <div class="gosterge"><small>Toplam süre</small><b>${sure(s.toplam_sn,true)}</b><em>çalışma başına ${sure(s.ort_oturum_sn,true)}</em></div>
-      <div class="gosterge"><small>Masadayken odak</small><b>%${s.odak_yuzde}</b><em>${sure(s.odakli_sn,true)} odaklı</em></div>
-      <div class="gosterge"><small>Telefona dalma</small><b>${s.telefon}</b><em>dikkat dağılması ${s.daginik} kez</em></div>
+      <div class="gosterge"><small>Seans</small><b>${s.oturum}</b><em>${s.gun_sayisi} gün</em></div>
+      <div class="gosterge"><small>Toplam süre</small><b>${sure(s.toplam_sn,true)}</b><em>ort. ${sure(s.ort_oturum_sn,true)}</em></div>
+      <div class="gosterge"><small>Odak oranı</small><b>%${s.odak_yuzde}</b><em>${sure(s.odakli_sn,true)}</em></div>
+      <div class="gosterge"><small>Telefon</small><b>${s.telefon}</b><em>dağılma ${s.daginik}</em></div>
     </div>
-    <div class="kart"><h2>Günün Saatlerine Göre Odak</h2>
-      <p class="aciklama">Koyu yeşil en verimli saatlerin, amber ise enerjinin düştüğü saat. Plan zor dersleri verimli saatlere yerleştirir.</p>
+    <div class="kart"><h2>Saatlere Göre Odak</h2>
+      <p class="aciklama">Koyu yeşil en verimli saatlerin, amber ise enerjinin düştüğü saat.</p>
       ${cubukGrafik(saatVeri,{baslikSutun:"Saat"})}
-      <div class="iskelet-ciplari"><span>${p.blok_dk} dk çalışma bloğu</span><span>${p.mola_dk} dk mola</span>
-        <span>Günde ${p.gunluk_blok} blok</span><span>${esc(p.uzun_mola)} uzun mola</span></div></div>
-    ${bolum(2, "Koçun yazdığı ders programı")}
+      <div class="iskelet-ciplari"><span>${p.blok_dk} dk blok</span><span>${p.mola_dk} dk mola</span>
+        <span>Günde ${p.gunluk_blok} blok</span><span>${esc(p.uzun_mola)}</span></div></div>
     <div id="planAlani"></div></div>`;
-  if (h.plan && h.plan.cizelge && h.plan.cizelge.gunler) planCiz(h.plan);   // eski bicim (tek gun) plan varsa yenisini yazar
-  else if (!uretimSuruyor) planUret();
-  else planCagrisi("Koç şu an bir rapor yazıyor. O bitince planı hazırlayabilirsin.");
+  if (h.plan) planCiz(h.plan); else planCagrisi();
 }
-function planCagrisi(mesaj){
-  document.getElementById("planAlani").innerHTML = `<div class="kart bekle-kart">
-    <div><h2>Plan henüz hazır değil</h2><p>${esc(mesaj || "Butona bas, koç planı hazırlasın.")}</p></div>
-    <button class="dugme" id="planDugme">${ikon.yildiz} Planı Hazırla</button></div>${aiUyarisi()}`;
+function planCagrisi(){
+  document.getElementById("planAlani").innerHTML = `<div class="cta">
+    <div class="yazi"><h2>Gelecek Haftanın Planı</h2><p>Saat saat çizelge ve kişisel çalışma önerileri.</p></div>
+    <button class="dugme ana" id="planDugme">${ikon.yildiz} Planı Oluştur</button></div>`;
   document.getElementById("planDugme").onclick = planUret;
 }
 async function planUret(){
   if (uretimSuruyor) return; uretimSuruyor = true;
   const yer = document.getElementById("planAlani");
-  const dur = ilerlemeGoster(yer, "Koç haftalık planı yazıyor…", [
-    "Haftanın sayıları ve saat çizelgesi çıkarılıyor",
-    "Kaynak notlarda ilgili parçalar aranıyor (RAG)",
-    "Yerel yapay zeka ipuçlarını yazıyor"
+  const dur = ilerlemeGoster(yer, "Haftalık plan hazırlanıyor", [
+    "Haftanın sayıları çıkarılıyor",
+    "Kaynak notlar taranıyor (RAG)",
+    "Çizelge ve öneriler derleniyor"
   ]);
-  try { const v = await gonder("/api/plan"); dur(); if (document.getElementById("planAlani")) planCiz(v); }
-  catch(e){ dur(); if (document.getElementById("planAlani")) planCagrisi("Plan hazırlanamadı: " + e.message); }
+  try { const v = await gonder("/api/plan"); dur(); planCiz(v); }
+  catch(e){ dur(); planCagrisi(); yer.insertAdjacentHTML("beforeend", `<div class="hata">${esc(e.message)}</div>`); }
   finally { uretimSuruyor = false; }
 }
-function planEskiMi(tarih){
-  // "13.12.2026 21:13" bugun degilse, plan eski verilerle yazilmistir.
-  const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(tarih || ""); if (!m) return "";
-  const t = new Date(+m[3], +m[2]-1, +m[1]), b = new Date(); b.setHours(0,0,0,0);
-  const gun = Math.round((b - t) / 86400000);
-  if (gun < 1) return "";
-  return `<div class="uyari no-print">${ikon.uyari}<span>Bu plan <b>${gun} gün önce</b> yazıldı; sonraki çalışmaların hesaba katılmadı. Güncel plan için <b>Yeniden yaz</b>'a bas.</span></div>`;
-}
 function dakika(hhmm){ const [h,m] = hhmm.split(":").map(Number); return h*60+m; }
-let seciliPlanGun = null;
-function gunSatirlari(bloklar){
+function planCiz(v){
+  const c = v.cizelge;
   let onceki = null, satirlar = "";
-  bloklar.forEach(b => {
+  c.bloklar.forEach(b => {
     if (onceki !== null && dakika(b.bas) - onceki > 0)
-      satirlar += `<div class="saat"></div><div class="blok ara">${sure((dakika(b.bas)-onceki)*60, true)} ara: kolay işler, yemek, hareket</div>`;
+      satirlar += `<div class="saat"></div><div class="blok ara">${sure((dakika(b.bas)-onceki)*60, true)} ara</div>`;
     satirlar += `<div class="saat">${b.bas}</div><div class="blok ${b.tur}"><span>${b.tur==="calisma"?"Odaklı çalışma":"Mola"}</span><span>${b.bas}–${b.bit}</span></div>`;
     onceki = dakika(b.bit);
   });
-  return satirlar;
-}
-function gunDetayCiz(c){
-  const el = document.getElementById("gunDetay"); if (!el) return;
-  const d = c.gunler[seciliPlanGun];
-  document.querySelectorAll("[data-plangun]").forEach(x => x.classList.toggle("secili", Number(x.dataset.plangun) === seciliPlanGun));
-  el.innerHTML = `
-    <div class="gun-neden ${d.kaynak}">${d.kaynak === "veri" ? ikon.tik : ikon.uyari}
-      <span><b>${esc(d.gun)} ${esc(d.tarih)} neden böyle?</b> ${esc(d.neden)}</span></div>
-    <div class="iskelet-ciplari"><span>${d.blok_sayisi} blok × ${d.blok_dk} dk</span><span>${d.mola_dk} dk mola</span>
-      <span>Toplam ${sure(d.toplam_dk*60, true)} çalışma</span>${d.kacinilacak ? `<span>${esc(d.kacinilacak)} civarı zor iş yok</span>` : ""}</div>
-    <div class="gunluk">${gunSatirlari(d.bloklar)}</div>`;
-}
-function haftaTablosu(c){
-  const satir = c.gunler.map((d,i) => {
-    const saatler = d.bloklar.filter(b => b.tur === "calisma").map(b => `<span class="saat-cip">${b.bas}–${b.bit}</span>`).join("");
-    return `<tr class="${d.kaynak}" data-plangun-satir="${i}">
-      <td><b>${esc(d.gun)}</b><br><small>${esc(d.tarih)}</small></td>
-      <td>${d.gecen_odak != null ? "%" + d.gecen_odak : "—"}</td>
-      <td>${saatler}</td>
-      <td style="white-space:nowrap">${d.blok_sayisi} × ${d.blok_dk} dk</td>
-      <td style="white-space:nowrap">${d.mola_dk} dk</td>
-      <td style="white-space:nowrap"><b>${sure(d.toplam_dk*60, true)}</b></td>
-      <td>${d.kaynak === "veri" ? "O günün kendi verisi" : "Haftanın ortalaması<br><small>(o gün veri yok)</small>"}</td></tr>`;
-  }).join("");
-  const toplam = c.gunler.reduce((t,d) => t + d.toplam_dk, 0);
-  return `<div class="kart"><h2>Haftanın ders programı</h2>
-    <p class="aciklama">Bütün günler tek bakışta. Bir satıra tıklarsan o günün ayrıntısı yukarıda açılır.</p>
-    <div class="tablo-sar"><table class="hafta-tablo">
-      <thead><tr><th>Gün</th><th>Geçen hafta odak</th><th>Çalışma saatleri</th><th>Blok</th><th>Mola</th><th>Toplam</th><th>Neye göre?</th></tr></thead>
-      <tbody>${satir}</tbody>
-      <tfoot><tr><td colspan="5">Haftalık toplam</td><td>${sure(toplam*60, true)}</td><td></td></tr></tfoot>
-    </table></div></div>`;
-}
-function planCiz(v){
-  const c = v.cizelge;
-  if (seciliPlanGun === null || !c.gunler[seciliPlanGun]) seciliPlanGun = Math.max(0, c.gunler.findIndex(d => d.kaynak === "veri"));
   const notlar = c.notlar.map(n => `<div>${/telefon/i.test(n)?ikon.telefon:ikon.saat}<span>${esc(n)}</span></div>`).join("");
-  const sekmeler = c.gunler.map((d,i) => `<button class="gun-sekme ${d.kaynak}" data-plangun="${i}">
-      <b>${esc(d.kisa)}</b><small>${esc(d.tarih)}</small><em>${sure(d.toplam_dk*60, true)}</em></button>`).join("");
-  const cizelgeHtml = `<div>
-      <h3 style="font-size:17px">${esc(c.baslik)}</h3>
-      <p class="aciklama" style="margin:4px 0 0">Bir güne tıkla: o günün programı ve neden öyle kurulduğu açılır. Gri günlerde geçen hafta veri yoktu.</p>
-      <div class="gun-sekmeler">${sekmeler}</div>
-      <div id="gunDetay"></div>
-      <div class="plan-notlari">${notlar}</div></div>`;
-  document.getElementById("planAlani").innerHTML = kocKarti(v, {
-    ipucuBaslik: "Bu hafta için ipuçları",
-    dosyaYazisi: "koc\\planlar\\ (en yeni haftalik_plan_….md)",
-    ekUst: planEskiMi(v.tarih) + cizelgeHtml,
-  }) + `<div style="height:22px"></div>${bolum(3, "Tüm hafta tek tabloda")}<div style="height:22px"></div>` + haftaTablosu(c);
-  gunDetayCiz(c);
-  document.querySelectorAll("[data-plangun]").forEach(b => b.onclick = () => { seciliPlanGun = Number(b.dataset.plangun); gunDetayCiz(c); });
-  document.querySelectorAll("[data-plangun-satir]").forEach(r => r.onclick = () => {
-    seciliPlanGun = Number(r.dataset.plangunSatir); gunDetayCiz(c);
-    document.getElementById("gunDetay").scrollIntoView({behavior:"smooth", block:"center"});
-  });
-  document.getElementById("yenidenDugme").onclick = planUret;
-  document.getElementById("dosyaAcDugme").onclick = () => dosyaAc("/api/dosya_ac?tur=plan");
+  document.getElementById("planAlani").innerHTML = `<div class="kart rapor">
+    <div class="rapor-ust"><div><h2>Gelecek Haftanın Planı</h2><small>${esc(v.tarih)}</small></div>
+      <div class="no-print" style="display:flex;gap:7px">
+        <button class="dugme ikincil" id="planYeniden">${ikon.yenile} Yenile</button>
+        <button class="dugme ikincil" onclick="print()">${ikon.yazici} PDF</button></div></div>
+    <div><h3 style="font-size:15.5px">${esc(c.baslik.replace(/,.*$/, ")"))}</h3>
+      <div class="gunler">${["Pzt","Sal","Çar","Per","Cum"].map(g=>`<span>${g}</span>`).join("")}</div>
+      <div class="gunluk">${satirlar}</div>
+      <div class="plan-notlari">${notlar}</div></div>
+    ${degerlendirmeBolumu(v)}${ipucuBolumu(v, "Bu haftanın")}</div>`;
+  document.getElementById("planYeniden").onclick = planUret;
 }
 
 /* ---------- Baslat ---------- */
