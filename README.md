@@ -1,10 +1,11 @@
-# 🎯 Odak Buddy — Masaüstü Uygulaması (Windows & macOS)
+# 🎯 Odak Buddy
 
-Kamerayla yerel odak takibi, her zaman en üstte kalan HD yuvarlak yüzen yüz ve kişisel odak raporları.
-- **%100 yerel & gizli:** Fotoğraf kaydedilmez, internete veri gönderilmez.
-- **Ücretsiz:** Python veya Ollama kurulumu gerekmez.
+Çalışırken odaklanmanı kolaylaştıran sade masaüstü çalışma arkadaşın.
+Her zaman en üstte kalan yuvarlak yüz ifadesiyle dikkatini toplar, çalışma süreni ve odak oranını takip eder.
 
-## İndirme (Windows & Mac)
-Sağ taraftaki **Releases** bölümünden bilgisayarınıza uygun dosyayı indirin:
-- **Windows:** `OdakBuddy-Windows.zip` → Klasöre çıkar → `OdakBuddy.exe` çift tıkla *(ilk açılışta "Ek bilgi → Yine de çalıştır")*.
-- **macOS (MacBook):** `OdakBuddy-Mac.zip` → Klasöre çıkar → `OdakBuddy.app` sağ tık → **Aç** *(ilk açılışta kamera izni ver)*.
+## İndir ve Kullan
+Sağ taraftaki **Releases** bölümünden bilgisayarına uygun dosyayı indir:
+- **Windows:** `OdakBuddy-Windows.zip` → Klasöre çıkar → `OdakBuddy.exe` çift tıkla.
+- **MacBook (macOS):** `OdakBuddy-Mac.zip` → Klasöre çıkar → `OdakBuddy.app` sağ tık → **Aç**.
+
+*Tüm veriler sadece kendi bilgisayarında saklanır, fotoğraf kaydedilmez.*

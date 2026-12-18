@@ -416,21 +416,14 @@ details.tablo td,details.tablo th{padding:3px 14px 3px 0;text-align:left}
     </button>
     <button data-git="oturumlar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-      <span>Raporlar</span>
-    </button>
-    <button data-git="plan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-      <span>Haftalık Plan</span>
+      <span>Geçmiş</span>
     </button>
   </nav>
 
   <div class="yan-alt">
-    <div class="durum-kart" id="durum">
-      <div class="durum-satir"><span class="nokta"></span><span>Hazırlanıyor…</span></div>
-    </div>
     <div class="gizlilik">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-      <span>%100 yerel · fotoğraf kaydedilmez</span>
+      <span>Fotoğraf kaydedilmez · %100 yerel</span>
     </div>
   </div>
 </aside>
@@ -612,19 +605,7 @@ function cubukGrafik(veri, {birim="%", ust=100, etiketAdim=1, baslikSutun="Dilim
 /* ---------- Durum & Kenar Cubugu ---------- */
 async function durumYenile(){
   try { durumBilgisi = await al("/api/durum"); } catch(e){ durumBilgisi = null; }
-  const d = durumBilgisi, el = document.getElementById("durum");
-  if (!d){
-    el.innerHTML = '<div class="durum-satir"><span class="nokta kotu"></span><span>Bağlantı koptu.<small>Uygulamayı yeniden aç.</small></span></div>';
-    return;
-  }
-  const ai = d.ollama && !d.eksik_model.length ? ['iyi','Odak Koçu hazır','Yerel AI + RAG']
-    : ['iyi','Odak Koçu hazır','Hızlı kaynaklı ipuçları'];
-  el.innerHTML = `
-    <div class="durum-satir"><span class="nokta ${ai[0]}"></span><span><b>${esc(ai[1])}</b><small>${esc(ai[2])}</small></span></div>
-    <div class="durum-satir"><span class="nokta ${d.gercek_oturum?'iyi':'kotu'}"></span><span><b>${d.gercek_oturum} çalışma kaydı</b>
-      <small>${d.ornek_oturum ? d.ornek_oturum+" örnek kayıt var" : "örnek veri yok"}</small></span></div>
-    <div class="ornek-dugmeleri">${d.ornek_oturum ? '<button data-ornek="sil">Örnekleri temizle</button>' : '<button data-ornek="olustur">Örnek veri ekle</button>'}</div>`;
-  document.getElementById("navCanliRozet").style.display = d.canli_aktif ? "inline-block" : "none";
+  if (durumBilgisi) document.getElementById("navCanliRozet").style.display = durumBilgisi.canli_aktif ? "inline-block" : "none";
 }
 
 document.addEventListener("click", async e => {
@@ -807,7 +788,7 @@ function calisCiz(){
 
     ${c.hata ? `<div class="hata">${esc(c.hata)}</div>` : ""}
 
-    <div class="uclu-kart">
+    <div class="uclu-kart" style="grid-template-columns:1fr 1fr">
       <div class="ozet-kutu">
         <div class="ozet-ust"><span>Bugünkü Odak</span><span>${b.oturum} seans</span></div>
         <div class="ozet-orta">
@@ -829,20 +810,10 @@ function calisCiz(){
               <div class="ozet-alt">${son.telefon ? `${son.telefon} kez telefon` : "Telefonsuz seans"}</div>
             </div>
           </div>
-          <button class="link-btn" onclick="location.hash='oturum=${esc(son.id)}'">Raporu incele →</button>
+          <button class="link-btn" onclick="location.hash='oturum=${esc(son.id)}'">Detayı gör →</button>
         ` : `
-          <div class="ozet-alt">Henüz kayıt yok. İlk seansını yaptığında özetin burada görünecek.</div>
-          <button class="link-btn" data-ornek="olustur">Örnek veriyle gör →</button>
+          <div class="ozet-alt">İlk seansını tamamladığında özetin burada görünecek.</div>
         `}
-      </div>
-
-      <div class="ozet-kutu">
-        <div class="ozet-ust"><span>Haftalık Ritim</span><span>Odak Koçu</span></div>
-        <div>
-          <div class="ozet-deger" style="font-size:18px;margin-bottom:4px">Kişisel Çalışma Planı</div>
-          <div class="ozet-alt">En verimli saatlerini keşfet, haftanı ona göre planla.</div>
-        </div>
-        <button class="link-btn" onclick="location.hash='plan'">Planı aç →</button>
       </div>
     </div>
   </div>`;
@@ -890,42 +861,29 @@ function canliTakipBaslat(){
   }, 850);
 }
 
-/* ---------- 2. RAPORLAR ---------- */
+/* ---------- 2. GECMIS ---------- */
 function bosDurum(){
   return `<div class="kart bos-durum">
     ${buddySvg("happy", 84)}
     <h2>Henüz çalışma kaydı yok</h2>
-    <p>Odaklan sekmesinden ilk seansını başlatabilir ya da hemen görmek için örnek veri ekleyebilirsin.</p>
+    <p>Odaklan sekmesinden ilk seansını başlattığında özetlerin burada birikir.</p>
     <div class="dugmeler">
       <button class="dugme ana" onclick="location.hash='calis'">${ikon.oynat} Çalışmaya Başla</button>
-      <button class="dugme ikincil" data-ornek="olustur">Örnek veri ekle</button>
     </div></div>`;
 }
 
-async function oturumlarSayfasi(istenen, otomatikRapor){
-  try { oturumListesi = await al("/api/oturumlar"); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
-  const ust = `<div class="ust"><div><h1>Raporlar</h1><p>Geçmiş seanslarının odak akışı ve kişisel koç değerlendirmeleri.</p></div>
+async function oturumlarSayfasi(istenen){
+  try { oturumListesi = (await al("/api/oturumlar")).filter(o => !o.ornek); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+  const ust = `<div class="ust"><div><h1>Geçmiş</h1><p>Tamamladığın çalışma seansları ve odak akışın.</p></div>
     <button class="dugme ana no-print" onclick="location.hash='calis'">${ikon.oynat} Yeni Seans</button></div>`;
   if (!oturumListesi.length){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
   seciliId = (istenen && oturumListesi.some(o=>o.id===istenen)) ? istenen
            : (oturumListesi.some(o=>o.id===seciliId) ? seciliId : oturumListesi[0].id);
   ana.innerHTML = `<div class="sayfa-ic">${ust}<div class="izgara">
-    <div>
-      <div class="filtreler no-print">
-        <button data-filtre="hepsi" class="${oturumFiltre==='hepsi'?'aktif':''}">Tümü</button>
-        <button data-filtre="gercek" class="${oturumFiltre==='gercek'?'aktif':''}">Gerçek</button>
-        <button data-filtre="ornek" class="${oturumFiltre==='ornek'?'aktif':''}">Örnek</button>
-      </div>
-      <div class="liste" id="liste"></div>
-    </div>
+    <div class="liste" id="liste"></div>
     <div id="detay" class="yigin"></div></div></div>`;
-  document.querySelectorAll("[data-filtre]").forEach(b => b.onclick = () => {
-    oturumFiltre = b.dataset.filtre;
-    document.querySelectorAll("[data-filtre]").forEach(x => x.classList.toggle("aktif", x === b));
-    listeCiz();
-  });
   listeCiz();
-  await detayCiz(seciliId, otomatikRapor);
+  await detayCiz(seciliId);
 }
 
 function listeCiz(){
@@ -982,10 +940,7 @@ async function detayCiz(id, otomatikRapor){
       <div class="gosterim">${gosterim}</div></div>
     ${dilimler.length > 1 ? `<div class="kart"><h2>10 Dakikalık Dilimler</h2>
       <p class="aciklama">Oturum boyunca odak enerjinin değişimi.</p>
-      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}
-    <div id="raporAlani"></div>`;
-  if (v.rapor) raporCiz(v.rapor); else raporCagrisi(id);
-  if (otomatikRapor && !v.rapor) raporUret(id);
+      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}`;
 }
 
 function raporCagrisi(id){
