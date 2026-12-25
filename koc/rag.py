@@ -67,7 +67,10 @@ def _kayit():
 
 
 def _kaydet():
-    ayarlar.INDEX_DOSYASI.write_text(json.dumps(_KAYIT, ensure_ascii=False), encoding="utf-8")
+    try:
+        ayarlar.INDEX_DOSYASI.write_text(json.dumps(_KAYIT, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass          # salt okunur klasor: kayit yalnizca bellekte kalir
 
 
 def indeks():

@@ -141,7 +141,8 @@ def _euler_from_matrix(m):
 class FocusDetector:
     def __init__(self, model_path=config.MODEL_PATH, use_yolo=True):
         options = vision.FaceLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=str(model_path)),
+            # bayt olarak ver: MediaPipe, yolunda Turkce harf (or. Masaüstü) olan dosyayi acamiyor
+            base_options=BaseOptions(model_asset_buffer=model_path.read_bytes()),
             running_mode=vision.RunningMode.VIDEO,
             num_faces=1,
             output_face_blendshapes=True,

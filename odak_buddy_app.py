@@ -1,6 +1,7 @@
 """Odak Buddy — Tek tikla calisan masaustu uygulamasi giris noktasi.
 
 Normal acilis: Odak Buddy web arayuzunu baslatir ve tarayicida acar.
+--mcp argumani: MCP sunucusu (Claude Desktop ve uygulamanin kendisi bunu baslatir).
 --canli argumani: Her zaman ustte kalan HD yuvarlak yuzen Buddy + kamera oturumunu baslatir.
 """
 import multiprocessing
@@ -24,6 +25,11 @@ def main():
         if not hasattr(clf, "model"):
             sys.exit("SELF_TEST_HATA: C2sn modeli acilamadi")
         print("SELF_TEST_OK", clf.ad)
+        return
+
+    if "--mcp" in sys.argv:
+        from koc import mcp_sunucu
+        mcp_sunucu.calistir()
         return
 
     if "--canli" in sys.argv:

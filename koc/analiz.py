@@ -1,15 +1,27 @@
 """Oturum CSV'sinden sayıları çıkarır. Sayıları PYTHON hesaplar, dil modeli sadece yorumlar
 (böylece model sayı uyduramaz)."""
 import csv
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from koc import ayarlar
 
 
+def _gecerli(yol):
+    """Klasore dusen baska csv dosyalari (adi oturum bicimine uymayan) yok sayilir."""
+    if not re.fullmatch(r"[A-Za-z0-9_]+_\d{8}_\d{6}", yol.stem):
+        return False
+    try:
+        baslangic_zamani(yol)
+        return True
+    except ValueError:
+        return False
+
+
 def oturumlari_bul(gun=None):
     """En yeniden eskiye oturum dosyaları. gun verilirse son N günün oturumları."""
-    dosyalar = sorted(ayarlar.OTURUM_DIR.glob("*.csv"), key=baslangic_zamani, reverse=True)
+    dosyalar = sorted((p for p in ayarlar.OTURUM_DIR.glob("*.csv") if _gecerli(p)), key=baslangic_zamani, reverse=True)
     if gun is None:
         return dosyalar
     sinir = datetime.now() - timedelta(days=gun)
@@ -17,11 +29,10 @@ def oturumlari_bul(gun=None):
 
 
 def kullanilacak_oturumlar(gun=7):
-    """Haftalık hesaplar için oturumlar: gerçek oturum varsa SADECE gerçekler (örnek veri karışmasın),
-    hiç gerçek oturum yoksa örnek veri."""
+    """Haftalık hesaplar için oturumlar. Örnek veri de sayılır; ekranda "örnek veri içerir" uyarısı çıkar,
+    kullanıcı Geçmiş sayfasından örnekleri silebilir."""
     dosyalar = oturumlari_bul(gun)
-    gercek = [p for p in dosyalar if not p.name.startswith("ornek_")]
-    return gercek or dosyalar
+    return dosyalar
 
 
 def baslangic_zamani(yol):

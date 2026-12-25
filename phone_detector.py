@@ -27,8 +27,10 @@ class OnnxYolo:
 
     def __init__(self, path, imgsz):
         import cv2
+        import numpy as np
         self.cv2 = cv2
-        self.net = cv2.dnn.readNetFromONNX(str(path))
+        # bayt olarak oku: OpenCV, yolunda Turkce harf (or. Masaüstü) olan dosyayi acamiyor
+        self.net = cv2.dnn.readNetFromONNX(np.frombuffer(path.read_bytes(), np.uint8))
         self.imgsz = imgsz
 
     def predict(self, frame, conf, classes):

@@ -71,7 +71,7 @@ def _komutlari_oku():
 
 def _parse_args():
     p = argparse.ArgumentParser(description="Odak Buddy canli oturum (yuzen pencere)")
-    p.add_argument("--source", default=None)
+    p.add_argument("--source", default=os.environ.get("ODAK_KAYNAK"))   # deneme: kamera yerine video
     p.add_argument("--karar", default=None, choices=["A", "B", "BK", "C", "CK", "D", "C2sn"])
     p.add_argument("--ustte", type=int, default=1)
     p.add_argument("--kose", default="sag_alt")
@@ -337,7 +337,11 @@ def calistir(args=None):
 
         except Exception as exc:
             with kilit:
-                paylasilan["hata"] = f"Kamera / oturum hatası: {exc}"
+                if cam is None:
+                    paylasilan["hata"] = ("Kamera açılamadı. Takılı olduğundan ve başka bir programın (Zoom, Teams, "
+                                          "tarayıcı) kullanmadığından emin ol, sonra tekrar dene.")
+                else:
+                    paylasilan["hata"] = f"Oturum hatası: {exc}"
         finally:
             yol = kayit.kapat() if kayit else None
             if detector:

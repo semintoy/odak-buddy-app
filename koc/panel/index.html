@@ -419,6 +419,7 @@ details.tablo td,details.tablo th{padding:3px 14px 3px 0;text-align:left}
       <span>Geçmiş</span>
     </button>
     <button data-git="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Haftalık Plan</button>
+    <button data-git="mcp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0zM12 17v4"/></svg>MCP ile Sor</button>
   </nav>
 
   <div class="yan-alt">
@@ -621,6 +622,7 @@ document.addEventListener("click", async e => {
 function aktifSayfa(){
   if (location.hash.startsWith("#oturum")) return "oturumlar";
   if (location.hash.startsWith("#plan")) return "plan";
+  if (location.hash.startsWith("#mcp")) return "mcp";
   return "calis";
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { location.hash = b.dataset.git; });
@@ -630,6 +632,7 @@ function yonlendir(){
   const s = aktifSayfa();
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktif", b.dataset.git === s));
   if (s === "plan") return planSayfasi();
+  if (s === "mcp") return mcpSayfasi();
   if (s === "oturumlar"){
     const h = new URLSearchParams(location.hash.slice(1));
     return oturumlarSayfasi(h.get("oturum"), h.get("rapor") === "1");
@@ -646,6 +649,7 @@ async function calisSayfasi(){
     ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`;
     return;
   }
+  if (aktifSayfa() !== "calis") return;   // bu arada baska sayfaya gecildi
   canliTakipBaslat();
   calisCiz();
 }
@@ -870,17 +874,22 @@ function bosDurum(){
     <p>Odaklan sekmesinden ilk seansını başlattığında özetlerin burada birikir.</p>
     <div class="dugmeler">
       <button class="dugme ana" onclick="location.hash='calis'">${ikon.oynat} Çalışmaya Başla</button>
+      <button class="dugme ikincil" data-ornek="uret">Örnek kayıtlarla dene</button>
     </div></div>`;
 }
 
 async function oturumlarSayfasi(istenen, otomatikRapor){
   try { oturumListesi = (await al("/api/oturumlar")); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+  if (aktifSayfa() !== "oturumlar") return;
   const ust = `<div class="ust"><div><h1>Geçmiş</h1><p>Tamamladığın çalışma seansları ve odak akışın.</p></div>
     <button class="dugme ana no-print" onclick="location.hash='calis'">${ikon.oynat} Yeni Seans</button></div>`;
   if (!oturumListesi.length){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
   seciliId = (istenen && oturumListesi.some(o=>o.id===istenen)) ? istenen
            : (oturumListesi.some(o=>o.id===seciliId) ? seciliId : oturumListesi[0].id);
-  ana.innerHTML = `<div class="sayfa-ic">${ust}<div class="izgara">
+  const ornekVar = oturumListesi.some(o => o.ornek);
+  ana.innerHTML = `<div class="sayfa-ic">${ust}
+    ${ornekVar ? `<div class="uyari">${ikon.uyari}<span>"Örnek" etiketli kayıtlar gösterim içindir, gerçek ölçüm değildir.
+      <button class="link-btn" data-ornek="sil">Örnekleri sil</button></span></div>` : ""}<div class="izgara">
     <div class="liste" id="liste"></div>
     <div id="detay" class="yigin"></div></div></div>`;
   listeCiz();
@@ -909,7 +918,11 @@ function listeCiz(){
   document.querySelectorAll("[data-oturum]").forEach(b => b.onclick = () => {
     if (uretimSuruyor) return alert("Rapor hazırlanıyor, bitince geçebilirsin.");
     history.replaceState(null, "", "#oturum=" + b.dataset.oturum);
-    seciliId = b.dataset.oturum; listeCiz(); detayCiz(seciliId, false);
+    seciliId = b.dataset.oturum; listeCiz();
+    detayCiz(seciliId, false).then(() => {      // dar ekranda detay listenin altinda kalir: oraya in
+      const d = document.getElementById("detay");
+      if (d && d.getBoundingClientRect().top > innerHeight - 80) d.scrollIntoView({behavior:"smooth"});
+    });
   });
 }
 
@@ -918,6 +931,7 @@ async function detayCiz(id, otomatikRapor){
   if (!yer) return;
   yer.innerHTML = '<div class="yukleniyor">Açılıyor…</div>';
   let v; try { v = await al("/api/oturum?id=" + encodeURIComponent(id)); } catch(e){ yer.innerHTML = `<div class="hata">${esc(e.message)}</div>`; return; }
+  if (id !== seciliId || !yer.isConnected) return;   // bu arada baska seans secildi
   const o = v.ozet, liste = oturumListesi.find(x=>x.id===id);
   const toplam = o.toplam_sn || 1;
   const parca = v.zaman_cizgisi.map(b => `<rect x="${b.bas_sn/toplam*1000}" y="0" width="${Math.max(b.sure_sn/toplam*1000, .6)}" height="38"
@@ -985,7 +999,7 @@ async function raporUret(id){
   ]);
   try {
     const v = await gonder("/api/rapor?id=" + encodeURIComponent(id));
-    dur(); if (seciliId === id) raporCiz(v);
+    dur(); if (seciliId === id && yer.isConnected) raporCiz(v);
     const o = oturumListesi.find(x=>x.id===id); if (o){ o.rapor_var = true; listeCiz(); }
   } catch(e){ dur(); raporCagrisi(id); yer.insertAdjacentHTML("beforeend", `<div class="hata">${esc(e.message)}</div>`); }
   finally { uretimSuruyor = false; history.replaceState(null, "", "#oturum=" + id); }
@@ -1027,6 +1041,7 @@ function raporCiz(v){
 async function planSayfasi(){
   ana.innerHTML = '<div class="yukleniyor">Hesaplanıyor…</div>';
   let h; try { h = await al("/api/hafta"); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+  if (aktifSayfa() !== "plan") return;
   const ust = `<div class="ust"><div><h1>Haftalık Plan</h1><p>Son 7 günün verisinden en verimli saatlerine göre çalışma çizelgesi.</p></div></div>`;
   const s = h.sayilar;
   if (!s){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
@@ -1038,7 +1053,7 @@ async function planSayfasi(){
   }));
   const p = h.iskelet;
   ana.innerHTML = `<div class="sayfa-ic">${ust}
-    ${s.ornek_veri ? `<div class="uyari">${ikon.uyari}<span>Bu hesaplar <b>örnek veriyle</b> yapıldı. Gerçek seans kaydettiğinde örnekler hesaba katılmaz.</span></div>` : ""}
+    ${s.ornek_veri ? `<div class="uyari">${ikon.uyari}<span>Bu hesaplar <b>örnek veri</b> içerir.</span></div>` : ""}
     <div class="gostergeler">
       <div class="gosterge"><small>Seans</small><b>${s.oturum}</b><em>${s.gun_sayisi} gün</em></div>
       <div class="gosterge"><small>Toplam süre</small><b>${sure(s.toplam_sn,true)}</b><em>ort. ${sure(s.ort_oturum_sn,true)}</em></div>
@@ -1067,7 +1082,7 @@ async function planUret(){
     "Kaynak notlar taranıyor (RAG)",
     "Çizelge ve öneriler derleniyor"
   ]);
-  try { const v = await gonder("/api/plan"); dur(); planCiz(v); }
+  try { const v = await gonder("/api/plan"); dur(); if (yer.isConnected) planCiz(v); }
   catch(e){ dur(); planCagrisi(); yer.insertAdjacentHTML("beforeend", `<div class="hata">${esc(e.message)}</div>`); }
   finally { uretimSuruyor = false; }
 }
@@ -1102,6 +1117,55 @@ function planCiz(v){
   document.querySelectorAll("[data-gun]").forEach(el => el.onclick = () => sec(Number(el.dataset.gun)));
   sec(0);
   document.getElementById("planYeniden").onclick = planUret;
+}
+
+/* ---------- 4. MCP ---------- */
+const MCP_SORULAR = [
+  ["Son 14 günümü özetle", "haftalik_ozet", {gun:14}],
+  ["En verimli saatim hangisi?", "saatlere_gore_odak", {gun:14}],
+  ["Son çalışmam nasıldı?", "oturum_detayi", {}],
+  ["Telefon dikkatimi neden dağıtıyor? (RAG)", "kaynaklarda_ara", {soru:"telefon dikkatimi neden dağıtıyor"}],
+];
+async function mcpSayfasi(){
+  ana.innerHTML = '<div class="yukleniyor">MCP sunucusuna bağlanılıyor…</div>';
+  let d; try { d = await al("/api/mcp"); } catch(e){ d = {bagli:false, hata:e.message, araclar:[]}; }
+  if (aktifSayfa() !== "mcp") return;
+  ana.innerHTML = `<div class="sayfa-ic">
+    <div class="ust"><div><h1>MCP ile Sor</h1><p>Claude Desktop'ın kullandığı MCP sunucusunun aynısı, çalışma kayıtlarını ve kaynakları okur.</p></div>
+      <div style="display:flex;gap:8px"><button class="dugme ikincil" id="claudeBagla">Claude'a Bağla</button>
+      <button class="dugme ikincil" id="claudeAc">Claude'u Aç</button></div></div>
+    ${d.bagli ? "" : `<div class="hata">${esc(d.hata || "Bağlanılamadı")}</div>`}
+    <div class="kart"><h2>${d.bagli ? "Bağlı" : "Bağlı değil"} · ${d.araclar.length} araç</h2>
+      <div class="iskelet-ciplari">${d.araclar.map(a=>`<span title="${esc(a.aciklama)}">${esc(a.ad)}</span>`).join("")}</div></div>
+    <div class="kart"><h2>Hazır sorular</h2><div class="iskelet-ciplari" style="gap:8px">
+      ${MCP_SORULAR.map((s,i)=>`<button class="dugme ikincil" data-mcp="${i}">${esc(s[0])}</button>`).join("")}</div>
+      <h2 style="margin-top:18px">Kendi sorun</h2>
+      <p class="aciklama">Sorun anlamına göre uygun MCP aracıyla eşleştirilir, bilgisayarından çıkmaz.</p>
+      <form id="mcpForm" style="display:flex;gap:8px"><input id="mcpSoru" maxlength="300" placeholder="Örn. bu hafta telefona kaç kez baktım?"
+        style="flex:1;padding:11px 14px;border:1px solid var(--cizgi,#ddd);border-radius:12px;font:inherit"><button class="dugme ana">Sor</button></form></div>
+    <div id="mcpSonuc"></div></div>`;
+  const calistir = async (soru, yol, govde) => {
+    if (uretimSuruyor) return; uretimSuruyor = true;
+    const yer = document.getElementById("mcpSonuc"), bas = Date.now();
+    yer.innerHTML = '<div class="kart">Cevap hazırlanıyor…</div>';
+    try {
+      const v = await gonder(yol, govde);
+      yer.innerHTML = `<div class="kart"><h2>${esc(soru)}</h2>
+        <p class="aciklama">MCP aracı: <b>${esc(v.arac)}</b> ${esc(JSON.stringify(v.parametre))}${v.secen ? " · seçen: " + esc(v.secen) : ""} · ${((Date.now()-bas)/1000).toFixed(1)} sn</p>
+        <div style="white-space:pre-wrap;line-height:1.6;font-size:14px">${esc(v.sonuc)}</div></div>`;
+    } catch(e){ yer.innerHTML = `<div class="hata">${esc(e.message)}</div>`; }
+    finally { uretimSuruyor = false; }
+    yer.scrollIntoView({behavior:"smooth"});
+  };
+  document.querySelectorAll("[data-mcp]").forEach(b => b.onclick = () => {
+    const s = MCP_SORULAR[b.dataset.mcp]; calistir(s[0], "/api/mcp/cagir", {arac:s[1], parametre:s[2]}); });
+  document.getElementById("mcpForm").onsubmit = e => { e.preventDefault();
+    const s = document.getElementById("mcpSoru").value.trim(); if (s) calistir(s, "/api/mcp/sor", {soru:s}); };
+  document.getElementById("claudeBagla").onclick = async () => {
+    if (!confirm("Claude Desktop ayarına Odak Buddy eklensin mi? Diğer ayarların korunur, yedek alınır.")) return;
+    try { const v = await gonder("/api/claude_bagla"); alert(`Eklendi: ${v.ad}\n\nClaude Desktop'ı sağ alttaki simgesinden tamamen kapatıp yeniden aç.`); }
+    catch(e){ alert(e.message); } };
+  document.getElementById("claudeAc").onclick = async () => { try { await gonder("/api/claude_ac"); } catch(e){ alert("Claude açılamadı: " + e.message); } };
 }
 
 /* ---------- Baslat ---------- */

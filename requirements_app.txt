@@ -4,4 +4,5 @@ joblib==1.6.0
 mediapipe
 opencv-python
 pillow
+mcp==1.30.0
 pyinstaller

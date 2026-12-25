@@ -14,12 +14,14 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from koc import analiz, ayarlar, ollama, ornek_oturum, plan, rapor
+from koc import analiz, ayarlar, claude_baglanti, mcp_istemci, ollama, ornek_oturum, plan, rapor
 
 SAYFA = ayarlar.KOC_DIR / "panel" / "index.html"
 PORTLAR = range(8765, 8776)
@@ -149,6 +151,21 @@ def canli_bitir():
                 pass
             return {"ok": True, "mesaj": "Oturum güvenli şekilde sonlandırılıyor..."}
         return {"ok": True, "mesaj": "Aktif oturum yok."}
+
+
+def _canliyi_kapat():
+    """Uygulama kapanirken: seansi guvenle bitir (kayit yazilsin, kamera birakilsin), sonra yuzen pencereyi kapat."""
+    if not _canli_calisiyor_mu():
+        return
+    canli_bitir()
+    for _ in range(40):
+        if not _canli_calisiyor_mu():
+            return
+        if (_json_oku(DURUM_DOSYASI) or {}).get("faz") in ("bitti", "bosta"):   # kayit ve kamera kapandiktan SONRA yazilir
+            time.sleep(0.5)
+            _canli_proc.terminate()
+            return
+        time.sleep(0.25)
 
 
 def canli_komut(veri):
@@ -287,6 +304,10 @@ class Isleyici(BaseHTTPRequestHandler):
             if u.path == "/api/oturum":
                 v = oturum(q.get("id"))
                 return self._gonder(200, v) if v else self._hata(404, "Oturum bulunamadı.")
+            if u.path == "/api/kimlik":
+                return self._gonder(200, {"veri": str(ayarlar.VERI_DIR)})
+            if u.path == "/api/mcp":
+                return self._gonder(200, mcp_istemci.durum())
             if u.path == "/api/hafta":
                 return self._gonder(200, hafta())
             return self._hata(404, "Sayfa yok.")
@@ -306,6 +327,17 @@ class Isleyici(BaseHTTPRequestHandler):
             if u.path == "/api/canli/komut":
                 v = canli_komut(self._govde_json())
                 return self._gonder(200 if v.get("ok") else 400, v)
+            if u.path == "/api/mcp/cagir":
+                g = self._govde_json()
+                return self._gonder(200, mcp_istemci.cagir(g.get("arac"), g.get("parametre")))
+            if u.path == "/api/mcp/sor":
+                with _llm_kilidi:
+                    return self._gonder(200, mcp_istemci.sor(str(self._govde_json().get("soru", ""))[:300]))
+            if u.path == "/api/claude_bagla":
+                return self._gonder(200, claude_baglanti.bagla())
+            if u.path == "/api/claude_ac":
+                webbrowser.open("claude://") if sys.platform == "darwin" else os.startfile("claude://")
+                return self._gonder(200, {"ok": True})
             if u.path == "/api/rapor":
                 yol = _oturum_yolu(q.get("id"))
                 if yol is None:
@@ -338,6 +370,8 @@ class Isleyici(BaseHTTPRequestHandler):
                     ornek_oturum.uret()
                 return self._gonder(200, durum())
             return self._hata(404, "Sayfa yok.")
+        except mcp_istemci.McpHata as e:      # kullaniciya yazilmis anlasilir mesaj
+            return self._hata(400, str(e))
         except Exception as e:
             return self._hata(500, f"Beklenmeyen hata: {e}")
 
@@ -378,7 +412,7 @@ def _uygulama_penceresi_ac(adres):
     if not exe:
         webbrowser.open(adres)
         return None
-    profil = ayarlar.VERI_DIR / "app_pencere"
+    profil = Path(os.environ.get("LOCALAPPDATA", str(ayarlar.VERI_DIR))) / "OdakBuddy" / "app_pencere"
     profil.mkdir(parents=True, exist_ok=True)
     cmd = [
         exe,
@@ -396,10 +430,32 @@ def _uygulama_penceresi_ac(adres):
         return None
 
 
+class _Sunucu(ThreadingHTTPServer):
+    # Windows'ta True olursa iki kopya AYNI porta baglanir ve istekler karisir
+    allow_reuse_address = sys.platform != "win32"
+
+
+def _acik_kopya():
+    """Ayni kayitlarla calisan bir Odak Buddy zaten aciksa adresi."""
+    try:
+        port = int((ayarlar.VERI_DIR / "panel_port.txt").read_text(encoding="utf-8"))
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/kimlik", timeout=2) as r:
+            if json.loads(r.read()).get("veri") == str(ayarlar.VERI_DIR):
+                return f"http://127.0.0.1:{port}/"
+    except Exception:
+        pass
+    return None
+
+
 def ac(oturum_id=None, tarayici=True):
+    acik = _acik_kopya()
+    if acik:                       # ikinci kez tiklandi: yeni sunucu acma, acik olani goster
+        if tarayici:
+            _uygulama_penceresi_ac(acik)
+        return
     for port in PORTLAR:
         try:
-            sunucu = ThreadingHTTPServer(("127.0.0.1", port), Isleyici)
+            sunucu = _Sunucu(("127.0.0.1", port), Isleyici)
             break
         except OSError:
             continue
@@ -409,6 +465,7 @@ def ac(oturum_id=None, tarayici=True):
         (ayarlar.VERI_DIR / "panel_port.txt").write_text(str(port), encoding="utf-8")
     except OSError:
         pass
+    mcp_istemci.baslat()
     adres = f"http://127.0.0.1:{port}/"
     if oturum_id:
         adres += f"#oturum={oturum_id}&rapor=1"
@@ -429,7 +486,7 @@ def ac(oturum_id=None, tarayici=True):
         except KeyboardInterrupt:
             pass
         finally:
-            canli_bitir()
+            _canliyi_kapat()
             sunucu.shutdown()
             sunucu.server_close()
     else:
@@ -438,7 +495,7 @@ def ac(oturum_id=None, tarayici=True):
         except KeyboardInterrupt:
             pass
         finally:
-            canli_bitir()
+            _canliyi_kapat()
             sunucu.server_close()
 
 

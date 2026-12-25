@@ -6,7 +6,9 @@ from pathlib import Path
 _FROZEN = getattr(sys, "frozen", False)
 _PAKET_KOK = Path(sys._MEIPASS) if _FROZEN else Path(__file__).resolve().parent.parent
 KOC_DIR = _PAKET_KOK / "koc"
-if _FROZEN:
+if os.environ.get("ODAK_VERI_DIR"):            # deneme / tasinabilir kullanim
+    VERI_DIR = Path(os.environ["ODAK_VERI_DIR"])
+elif _FROZEN:
     if sys.platform == "darwin":
         VERI_DIR = Path.home() / "Library" / "Application Support" / "OdakBuddy"
     else:
@@ -21,7 +23,7 @@ INDEX_DOSYASI = KOC_DIR / "rag_index.json"  # kaynakların vektörleri (otomatik
 PLAN_DIR = VERI_DIR / "planlar"            # haftalık planlar
 
 # --- Local AI (Ollama) ---
-OLLAMA_URL = "http://localhost:11434"
+OLLAMA_URL = os.environ.get("ODAK_OLLAMA_URL", "http://127.0.0.1:11434")   # localhost degil: Windows'ta 2 sn bekletiyor
 # 18 Aralık ölçümü (i7-7700HQ): 3b talimata uymuyor (cevabı numaralamıyor, "siz" diyor, anlamı kaydırıyor),
 # 7b her seferinde kurala uygun yazıyor. Yazılan ipuçları önbelleğe alındığı için yavaşlık bir kere yaşanır.
 LLM_MODEL = "qwen2.5:7b"        # yedek (zayıf bilgisayar): "qwen2.5:3b"

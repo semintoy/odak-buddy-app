@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-windows:
+    timeout-minutes: 45
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,22 +21,14 @@ jobs:
         run: pip install -r requirements_app.txt
       - name: OdakBuddy.exe derle
         run: |
-          python -m PyInstaller --noconfirm --onedir --name "OdakBuddy" --icon "odak_buddy.ico" `
-            --add-data "models;models" --add-data "Modeller;Modeller" `
-            --add-data "koc/panel;koc/panel" --add-data "koc/kaynaklar;koc/kaynaklar" `
-            --add-data "koc/rag_index.json;koc" --add-data "koc/ipucu_onbellek.json;koc" `
-            --add-data "IPUCLARI_DUZENLE.txt;." `
-            --collect-data mediapipe --collect-binaries mediapipe `
-            --hidden-import sklearn.ensemble._forest --hidden-import sklearn.tree._tree `
-            --hidden-import sklearn.utils._typedefs --hidden-import PIL._tkinter_finder `
-            --exclude-module torch --exclude-module torchvision --exclude-module torchaudio `
-            --exclude-module ultralytics --exclude-module onnxruntime `
-            odak_buddy_app.py
-      - name: Acilis ve RAG testi
+          python -m PyInstaller --noconfirm OdakBuddy.spec
+      - name: Acilis ve RAG + MCP testi
         shell: bash
         run: |
           set -e
           ./dist/OdakBuddy/OdakBuddy.exe --self-test
+          mkdir "Masaüstü ğış" && cp -r dist/OdakBuddy "Masaüstü ğış/"      # Turkce harfli yol
+          "./Masaüstü ğış/OdakBuddy/OdakBuddy.exe" --self-test
           ./dist/OdakBuddy/OdakBuddy.exe --tarayicisiz &
           B=http://127.0.0.1:8765
           for i in $(seq 90); do curl -sf $B/api/durum && break; sleep 1; done
@@ -43,7 +36,10 @@ jobs:
           curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/ornek
           curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/plan > plan.json
           grep -q '"kaynak": [0-9]' plan.json
-          echo "ACILIS VE RAG TESTI TAMAM"
+          curl -sf -m 100 $B/api/mcp -o mcp.json && grep -q '"bagli": true' mcp.json
+          curl -sf -m 60 -X POST -H "X-Odak-Panel: 1" -d '{"soru":"pomodoro neden ise yariyor"}' $B/api/mcp/sor -o sor.json
+          grep -q 'kaynaklarda_ara' sor.json
+          echo "ACILIS, RAG VE MCP TESTI TAMAM"
           taskkill //F //IM OdakBuddy.exe
       - name: Windows zip olustur
         run: Compress-Archive -Path dist/OdakBuddy -DestinationPath OdakBuddy-Windows.zip -Force
@@ -53,6 +49,7 @@ jobs:
           path: OdakBuddy-Windows.zip
 
   build-mac:
+    timeout-minutes: 45
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,25 +60,11 @@ jobs:
         run: pip install -r requirements_app.txt
       - name: OdakBuddy.app derle
         run: |
-          python -m PyInstaller --noconfirm --onedir --windowed --name "OdakBuddy" \
-            --add-data "models:models" --add-data "Modeller:Modeller" \
-            --add-data "koc/panel:koc/panel" --add-data "koc/kaynaklar:koc/kaynaklar" \
-            --add-data "koc/rag_index.json:koc" --add-data "koc/ipucu_onbellek.json:koc" \
-            --add-data "IPUCLARI_DUZENLE.txt:." \
-            --collect-data mediapipe --collect-binaries mediapipe \
-            --hidden-import sklearn.ensemble._forest --hidden-import sklearn.tree._tree \
-            --hidden-import sklearn.utils._typedefs --hidden-import PIL._tkinter_finder \
-            --exclude-module torch --exclude-module torchvision --exclude-module torchaudio \
-            --exclude-module ultralytics --exclude-module onnxruntime \
-            odak_buddy_app.py
-          # macOS kamera izni aciklamasini Info.plist'e ekle
-          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Odak Buddy odak takibi icin kamerayi sadece yerel olarak kullanir.'" dist/OdakBuddy.app/Contents/Info.plist
-          # Info.plist degisince imza bozulur: yeniden imzala (ad-hoc) ve dogrula
-          codesign --force --sign - dist/OdakBuddy.app
+          python -m PyInstaller --noconfirm OdakBuddy.spec
           codesign --verify --deep --strict --verbose=2 dist/OdakBuddy.app
       - name: Mac zip olustur
         run: cd dist && zip -q -r -y ../OdakBuddy-Mac.zip OdakBuddy.app
-      - name: Zipten cikan uygulamada imza, acilis ve RAG testi
+      - name: Zipten cikan uygulamada imza, acilis ve RAG + MCP testi
         run: |
           set -e
           mkdir deneme && unzip -q OdakBuddy-Mac.zip -d deneme
@@ -94,7 +77,10 @@ jobs:
           curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/ornek
           curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/plan > plan.json
           grep -q '"kaynak": [0-9]' plan.json
-          echo "ACILIS VE RAG TESTI TAMAM"
+          curl -sf -m 100 $B/api/mcp -o mcp.json && grep -q '"bagli": true' mcp.json
+          curl -sf -m 60 -X POST -H "X-Odak-Panel: 1" -d '{"soru":"pomodoro neden ise yariyor"}' $B/api/mcp/sor -o sor.json
+          grep -q 'kaynaklarda_ara' sor.json
+          echo "ACILIS, RAG VE MCP TESTI TAMAM"
           pkill OdakBuddy || true
       - uses: actions/upload-artifact@v4
         with:
@@ -111,12 +97,18 @@ jobs:
       - name: GitHub Release yayinla
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: "Odak Buddy v1.0 (Windows & macOS)"
+          tag_name: v1.1
+          name: "Odak Buddy v1.1 (Windows & macOS)"
           body: |
             ### İndir ve Kullan (Kurulumsuz, Ücretsiz)
             - **Windows:** `OdakBuddy-Windows.zip` indir → Klasöre çıkar → `OdakBuddy.exe` çift tıkla.
             - **macOS (MacBook):** `OdakBuddy-Mac.zip` indir → Klasöre çıkar → `OdakBuddy.app` çift tıkla. Mac engellerse: Sistem Ayarları → Gizlilik ve Güvenlik → **Yine de Aç**. (Apple Silicon: M1 ve sonrası)
+
+            ### v1.1 yenilikleri
+            - Haftalık Plan ve koç raporu: kaynaklı ipuçları (RAG)
+            - MCP ile Sor: hazır ve serbest sorular, Claude Desktop'a tek tıkla bağlanma
+            - Mac imza hatası düzeltildi
+            - Ollama isteğe bağlıdır; yoksa yerleşik arama kullanılır
           files: |
             artifacts/OdakBuddy-Windows/OdakBuddy-Windows.zip
             artifacts/OdakBuddy-Mac/OdakBuddy-Mac.zip

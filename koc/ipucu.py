@@ -162,7 +162,9 @@ def uret(sorun, parcalar, arama="", adet=2):
     # önbellekte "" = daha önce denendi, kontrolden geçemedi: her raporda yeniden denenmez (kaynağın cümlesi)
     yazilan = {c: onbellek.get(_anahtar(c)) for c, _ in secilen}
     hata = None
-    eksik = [c for c, _ in secilen if yazilan[c] is None]
+    onay = onaylananlar() if ollama.ayarlar.IPUCU_ONAY_GEREKLI else None
+    # insan onayli cumlesi olan ipucu icin taslak yazdirma: raporda zaten onayli cumle cikar (bekletmesin)
+    eksik = [c for c, _ in secilen if yazilan[c] is None and not (onay or {}).get(c)]
     # 1. deneme: eksiklerin hepsi tek istekte; 2. deneme: kontrolden geçmeyen her öneri tek başına
     for deneme, gruplar in ((1, [eksik]), (2, None)):
         if gruplar is None:
@@ -187,7 +189,6 @@ def uret(sorun, parcalar, arama="", adet=2):
         for c in eksik:
             onbellek.setdefault(_anahtar(c), yazilan[c] or "")
     _onbellek_yaz(onbellek)
-    onay = onaylananlar() if ollama.ayarlar.IPUCU_ONAY_GEREKLI else None
     sonuc = []
     for c, no in secilen:
         yeni = yazilan[c]
