@@ -418,6 +418,7 @@ details.tablo td,details.tablo th{padding:3px 14px 3px 0;text-align:left}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
       <span>Geçmiş</span>
     </button>
+    <button data-git="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Haftalık Plan</button>
   </nav>
 
   <div class="yan-alt">
@@ -872,8 +873,8 @@ function bosDurum(){
     </div></div>`;
 }
 
-async function oturumlarSayfasi(istenen){
-  try { oturumListesi = (await al("/api/oturumlar")).filter(o => !o.ornek); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
+async function oturumlarSayfasi(istenen, otomatikRapor){
+  try { oturumListesi = (await al("/api/oturumlar")); } catch(e){ ana.innerHTML = `<div class="sayfa-ic"><div class="hata">${esc(e.message)}</div></div>`; return; }
   const ust = `<div class="ust"><div><h1>Geçmiş</h1><p>Tamamladığın çalışma seansları ve odak akışın.</p></div>
     <button class="dugme ana no-print" onclick="location.hash='calis'">${ikon.oynat} Yeni Seans</button></div>`;
   if (!oturumListesi.length){ ana.innerHTML = `<div class="sayfa-ic">${ust}${bosDurum()}</div>`; return; }
@@ -883,7 +884,7 @@ async function oturumlarSayfasi(istenen){
     <div class="liste" id="liste"></div>
     <div id="detay" class="yigin"></div></div></div>`;
   listeCiz();
-  await detayCiz(seciliId);
+  await detayCiz(seciliId, otomatikRapor);
 }
 
 function listeCiz(){
@@ -940,7 +941,9 @@ async function detayCiz(id, otomatikRapor){
       <div class="gosterim">${gosterim}</div></div>
     ${dilimler.length > 1 ? `<div class="kart"><h2>10 Dakikalık Dilimler</h2>
       <p class="aciklama">Oturum boyunca odak enerjinin değişimi.</p>
-      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}`;
+      ${cubukGrafik(dilimler,{etiketAdim:Math.ceil(dilimler.length/12)})}</div>` : ""}
+    <div id="raporAlani"></div>`;
+  if (otomatikRapor) raporUret(id); else if (v.rapor) raporCiz(v.rapor); else raporCagrisi(id);
 }
 
 function raporCagrisi(id){
@@ -1069,26 +1072,35 @@ async function planUret(){
   finally { uretimSuruyor = false; }
 }
 function dakika(hhmm){ const [h,m] = hhmm.split(":").map(Number); return h*60+m; }
-function planCiz(v){
-  const c = v.cizelge;
+function gunCizelgesi(g){
   let onceki = null, satirlar = "";
-  c.bloklar.forEach(b => {
+  g.bloklar.forEach(b => {
     if (onceki !== null && dakika(b.bas) - onceki > 0)
       satirlar += `<div class="saat"></div><div class="blok ara">${sure((dakika(b.bas)-onceki)*60, true)} ara</div>`;
     satirlar += `<div class="saat">${b.bas}</div><div class="blok ${b.tur}"><span>${b.tur==="calisma"?"Odaklı çalışma":"Mola"}</span><span>${b.bas}–${b.bit}</span></div>`;
     onceki = dakika(b.bit);
   });
-  const notlar = c.notlar.map(n => `<div>${/telefon/i.test(n)?ikon.telefon:ikon.saat}<span>${esc(n)}</span></div>`).join("");
+  return `<p class="aciklama">${esc(g.neden || "")}</p><div class="gunluk">${satirlar}</div>`;
+}
+function planCiz(v){
+  const c = v.cizelge, gunler = c.gunler || [];
+  const notlar = (c.notlar || []).map(n => `<div>${/telefon/i.test(n)?ikon.telefon:ikon.saat}<span>${esc(n)}</span></div>`).join("");
   document.getElementById("planAlani").innerHTML = `<div class="kart rapor">
     <div class="rapor-ust"><div><h2>Gelecek Haftanın Planı</h2><small>${esc(v.tarih)}</small></div>
       <div class="no-print" style="display:flex;gap:7px">
         <button class="dugme ikincil" id="planYeniden">${ikon.yenile} Yenile</button>
         <button class="dugme ikincil" onclick="print()">${ikon.yazici} PDF</button></div></div>
-    <div><h3 style="font-size:15.5px">${esc(c.baslik.replace(/,.*$/, ")"))}</h3>
-      <div class="gunler">${["Pzt","Sal","Çar","Per","Cum"].map(g=>`<span>${g}</span>`).join("")}</div>
-      <div class="gunluk">${satirlar}</div>
-      <div class="plan-notlari">${notlar}</div></div>
-    ${degerlendirmeBolumu(v)}${ipucuBolumu(v, "Bu haftanın")}</div>`;
+    ${degerlendirmeBolumu(v)}${ipucuBolumu(v, "Bu haftanın")}
+    <div><h3 style="font-size:15.5px">${esc(c.baslik || "")}</h3>
+      <div class="gunler">${gunler.map((g,i)=>`<span data-gun="${i}" style="cursor:pointer">${esc(g.kisa)}</span>`).join("")}</div>
+      <div id="gunIcerik"></div>
+      <div class="plan-notlari">${notlar}</div></div></div>`;
+  const sec = i => {
+    document.querySelectorAll("[data-gun]").forEach(el => el.style.opacity = Number(el.dataset.gun) === i ? 1 : .4);
+    document.getElementById("gunIcerik").innerHTML = gunler[i] ? gunCizelgesi(gunler[i]) : "";
+  };
+  document.querySelectorAll("[data-gun]").forEach(el => el.onclick = () => sec(Number(el.dataset.gun)));
+  sec(0);
   document.getElementById("planYeniden").onclick = planUret;
 }
 

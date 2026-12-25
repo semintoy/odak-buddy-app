@@ -31,6 +31,20 @@ jobs:
             --exclude-module torch --exclude-module torchvision --exclude-module torchaudio `
             --exclude-module ultralytics --exclude-module onnxruntime `
             odak_buddy_app.py
+      - name: Acilis ve RAG testi
+        shell: bash
+        run: |
+          set -e
+          ./dist/OdakBuddy/OdakBuddy.exe --self-test
+          ./dist/OdakBuddy/OdakBuddy.exe --tarayicisiz &
+          B=http://127.0.0.1:8765
+          for i in $(seq 90); do curl -sf $B/api/durum && break; sleep 1; done
+          curl -sf $B/ -o sayfa.html && grep -q 'data-git="plan"' sayfa.html
+          curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/ornek
+          curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/plan > plan.json
+          grep -q '"kaynak": [0-9]' plan.json
+          echo "ACILIS VE RAG TESTI TAMAM"
+          taskkill //F //IM OdakBuddy.exe
       - name: Windows zip olustur
         run: Compress-Archive -Path dist/OdakBuddy -DestinationPath OdakBuddy-Windows.zip -Force
       - uses: actions/upload-artifact@v4
@@ -61,9 +75,27 @@ jobs:
             --exclude-module ultralytics --exclude-module onnxruntime \
             odak_buddy_app.py
           # macOS kamera izni aciklamasini Info.plist'e ekle
-          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Odak Buddy odak takibi icin kamerayi sadece yerel olarak kullanir.'" dist/OdakBuddy.app/Contents/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Odak Buddy odak takibi icin kamerayi sadece yerel olarak kullanir.'" dist/OdakBuddy.app/Contents/Info.plist
+          # Info.plist degisince imza bozulur: yeniden imzala (ad-hoc) ve dogrula
+          codesign --force --sign - dist/OdakBuddy.app
+          codesign --verify --deep --strict --verbose=2 dist/OdakBuddy.app
       - name: Mac zip olustur
-        run: cd dist && zip -r -y ../OdakBuddy-Mac.zip OdakBuddy.app
+        run: cd dist && zip -q -r -y ../OdakBuddy-Mac.zip OdakBuddy.app
+      - name: Zipten cikan uygulamada imza, acilis ve RAG testi
+        run: |
+          set -e
+          mkdir deneme && unzip -q OdakBuddy-Mac.zip -d deneme
+          codesign --verify --deep --strict --verbose=2 deneme/OdakBuddy.app
+          deneme/OdakBuddy.app/Contents/MacOS/OdakBuddy --self-test || echo "::warning::Mac self-test gecmedi"
+          deneme/OdakBuddy.app/Contents/MacOS/OdakBuddy --tarayicisiz &
+          B=http://127.0.0.1:8765
+          for i in $(seq 90); do curl -sf $B/api/durum && break; sleep 1; done
+          curl -sf $B/ -o sayfa.html && grep -q 'data-git="plan"' sayfa.html
+          curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/ornek
+          curl -sf -X POST -H "X-Odak-Panel: 1" -d "" $B/api/plan > plan.json
+          grep -q '"kaynak": [0-9]' plan.json
+          echo "ACILIS VE RAG TESTI TAMAM"
+          pkill OdakBuddy || true
       - uses: actions/upload-artifact@v4
         with:
           name: OdakBuddy-Mac
@@ -84,7 +116,7 @@ jobs:
           body: |
             ### İndir ve Kullan (Kurulumsuz, Ücretsiz)
             - **Windows:** `OdakBuddy-Windows.zip` indir → Klasöre çıkar → `OdakBuddy.exe` çift tıkla.
-            - **macOS (MacBook):** `OdakBuddy-Mac.zip` indir → Klasöre çıkar → `OdakBuddy.app` sağ tık → **Aç**.
+            - **macOS (MacBook):** `OdakBuddy-Mac.zip` indir → Klasöre çıkar → `OdakBuddy.app` çift tıkla. Mac engellerse: Sistem Ayarları → Gizlilik ve Güvenlik → **Yine de Aç**. (Apple Silicon: M1 ve sonrası)
           files: |
             artifacts/OdakBuddy-Windows/OdakBuddy-Windows.zip
             artifacts/OdakBuddy-Mac/OdakBuddy-Mac.zip

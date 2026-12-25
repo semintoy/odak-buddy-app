@@ -18,9 +18,11 @@ def main():
         det = FocusDetector()
         f = det.process(np.zeros((480, 640, 3), dtype=np.uint8), 100.0)
         det.close()
-        cal = Calibration()
+        cal = Calibration.from_sweep([(i / 10, 0, 0, 0, 0, 0, 0, 0) for i in range(60)])
         clf = make_classifier(cal, "C2sn")
         clf.update(f, 1.0, None)
+        if not hasattr(clf, "model"):
+            sys.exit("SELF_TEST_HATA: C2sn modeli acilamadi")
         print("SELF_TEST_OK", clf.ad)
         return
 
