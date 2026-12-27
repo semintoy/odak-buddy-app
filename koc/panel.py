@@ -28,6 +28,7 @@ PORTLAR = range(8765, 8776)
 _llm_kilidi = threading.Lock()          # ayni anda tek uretim (kucuk bilgisayari zorlamasin)
 _canli_kilidi = threading.Lock()
 _canli_proc = None
+_son_istek = 0.0                        # sayfa 15 sn'de bir durum sorar; pencere acik mi anlamak icin
 _ID = re.compile(r"^[A-Za-z0-9_]+$")
 
 DURUM_DOSYASI = ayarlar.VERI_DIR / "canli_durum.json"
@@ -290,6 +291,8 @@ class Isleyici(BaseHTTPRequestHandler):
             return {}
 
     def do_GET(self):
+        global _son_istek
+        _son_istek = time.time()
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
@@ -423,8 +426,11 @@ def _uygulama_penceresi_ac(adres):
         "--no-default-browser-check",
         "--disable-extensions",
     ]
+    # Cift tiklayinca Windows bu degiskeni ekliyor; Edge onu gorunce kendini yeniden baslatip
+    # ilk islemi kapatiyor, biz de pencere kapandi sanip uygulamayi kapatiyorduk.
+    ortam = {k: v for k, v in os.environ.items() if k.upper() != "__COMPAT_LAYER"}
     try:
-        return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=ortam)
     except OSError:
         webbrowser.open(adres)
         return None
@@ -480,7 +486,11 @@ def ac(oturum_id=None, tarayici=True):
         proc = _uygulama_penceresi_ac(adres)
         try:
             if proc is not None:
+                basla = time.time()
                 proc.wait()
+                if time.time() - basla < 10:     # tarayici isi baska isleme devretti: sayfa sustugunda kapan
+                    while time.time() - max(_son_istek, basla) < 90:
+                        time.sleep(1)
             else:
                 t.join()
         except KeyboardInterrupt:

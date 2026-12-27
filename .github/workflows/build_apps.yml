@@ -107,6 +107,7 @@ jobs:
             ### v1.1 yenilikleri
             - Haftalık Plan ve koç raporu: kaynaklı ipuçları (RAG)
             - MCP ile Sor: hazır ve serbest sorular, Claude Desktop'a tek tıkla bağlanma
+            - Windows: çift tıklayınca "Bu sayfaya ulaşılamıyor" hatası düzeltildi
             - Mac imza hatası düzeltildi
             - Ollama isteğe bağlıdır; yoksa yerleşik arama kullanılır
           files: |
